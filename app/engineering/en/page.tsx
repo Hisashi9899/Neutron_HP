@@ -2,6 +2,8 @@
 
 import NeutronLogo from "../../../components/NeutronLogo";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
+import StructureDiagram from "../../../components/StructureDiagram";
+import RequirementDrift from "../../../components/RequirementDrift";
 
 const MAIL = "mailto:neutron.aoki@gmail.com?subject=Software%20engineering%20inquiry";
 
@@ -89,6 +91,7 @@ export default function EngineeringEnPage() {
           </a>
           <div className="hidden items-center gap-6 text-sm text-paper/70 md:flex">
             <a className="text-gold" href="/engineering/en">Engineering</a>
+            <a className="transition hover:text-gold" href="#why">Why</a>
             <a className="transition hover:text-gold" href="#work">Work</a>
             <a className="transition hover:text-gold" href="/engineering/healthcare">Healthcare</a>
             <a className="transition hover:text-gold" href="/engineering">日本語</a>
@@ -145,6 +148,59 @@ export default function EngineeringEnPage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section id="why" className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">WHY ONE OWNER</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+              The cost, the delay and the rigidity<br className="hidden md:block" /> come from the layers.
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              In layered subcontracting, every layer adds management, margin and re-subcontracting.
+              The same budget reaches the build at about half, the requirement is reworded at each
+              handover, and a change travels back up the chain before anything moves.
+            </p>
+            <p className="mt-5 text-base font-extrabold text-gold md:text-lg">
+              Same budget, about half the build. One change, a round trip of weeks.
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-8">
+            <StructureDiagram locale="en" />
+            <p className="mt-3 text-[11px] leading-relaxed text-paper/45">
+              Figures are illustrative. Actual levels depend on contract, scale and process.
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-8">
+            <RequirementDrift locale="en" />
+          </Reveal>
+
+          <Reveal className="mt-8">
+            <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7">
+              <p className="text-sm font-bold text-gold">One owner means no layers.</p>
+              <div className="mt-4 grid gap-3 md:grid-cols-3">
+                {[
+                  { t: "Client to builder", d: "No sales and no PM in between. The words from the floor arrive as they are." },
+                  { t: "One change, one conversation", d: "No approval chain. The decision and the implementation happen in the same week." },
+                  { t: "The budget goes to the build", d: "No management or re-subcontracting fees on top." },
+                ].map((v) => (
+                  <div key={v.t} className="rounded-xl border border-gold/20 bg-white/[0.02] p-4">
+                    <p className="text-sm font-bold">{v.t}</p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-paper/60">{v.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-paper/60">
+              Layering is rational for large, long, multi-vendor programmes. The problem is bringing
+              that structure into a small or mid-sized product, where the management overhead grows
+              larger than the work itself.
+            </p>
+          </Reveal>
         </div>
       </section>
 

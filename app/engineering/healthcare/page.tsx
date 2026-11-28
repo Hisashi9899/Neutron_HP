@@ -120,62 +120,6 @@ export default function HealthcarePage() {
         </div>
       </section>
 
-      <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
-          <Reveal>
-            <span className="text-sm tracking-phi text-gold">WHAT WE BUILD</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">できること</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {CAPABILITIES.map((c) => (
-              <div key={c.t} className="rounded-2xl border border-gold/20 bg-card/50 p-7">
-                <p className="font-bold">{c.t}</p>
-                <p className="mt-3 text-sm leading-relaxed text-paper/65">{c.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="work" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
-          <Reveal>
-            <span className="text-sm tracking-phi text-gold">WORK</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療・規制領域の実績</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <a
-              href="https://hisashi9899.github.io/memeShift-portfolio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
-            >
-              <span className="text-[11px] tracking-phi text-gold">医療・介護 / シフト作成</span>
-              <h3 className="mt-2 text-xl font-extrabold">memeShift</h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/65">
-                クリニック向けのシフト作成。制約で組めないとき、どこが何名足りないかを説明し、
-                修復ルートを提示します。Next.js 14・Laravel・独立したPHPスケジューラ・Docker・CI。
-              </p>
-              <span className="mt-4 inline-block text-sm font-bold text-gold">デモを見る →</span>
-            </a>
-            <a
-              href="https://github.com/Hisashi9899/ai-eval-harness"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
-            >
-              <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
-              <h3 className="mt-2 text-xl font-extrabold">ai-eval-harness</h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/65">
-                医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ハーネス。
-                版管理したケース、明示的な検査、CIゲート。
-              </p>
-              <span className="mt-4 inline-block text-sm font-bold text-gold">リポジトリを見る →</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <section id="why" className="border-b border-gold/15 bg-ink/40">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
           <Reveal>
@@ -381,6 +325,62 @@ export default function HealthcarePage() {
               管理のオーバーヘッドが成果物より大きくなることです。
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">WHAT WE BUILD</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">できること</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {CAPABILITIES.map((c) => (
+              <div key={c.t} className="rounded-2xl border border-gold/20 bg-card/50 p-7">
+                <p className="font-bold">{c.t}</p>
+                <p className="mt-3 text-sm leading-relaxed text-paper/65">{c.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">WORK</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療・規制領域の実績</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <a
+              href="https://hisashi9899.github.io/memeShift-portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
+            >
+              <span className="text-[11px] tracking-phi text-gold">医療・介護 / シフト作成</span>
+              <h3 className="mt-2 text-xl font-extrabold">memeShift</h3>
+              <p className="mt-3 text-sm leading-relaxed text-paper/65">
+                クリニック向けのシフト作成。制約で組めないとき、どこが何名足りないかを説明し、
+                修復ルートを提示します。Next.js 14・Laravel・独立したPHPスケジューラ・Docker・CI。
+              </p>
+              <span className="mt-4 inline-block text-sm font-bold text-gold">デモを見る →</span>
+            </a>
+            <a
+              href="https://github.com/Hisashi9899/ai-eval-harness"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
+            >
+              <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
+              <h3 className="mt-2 text-xl font-extrabold">ai-eval-harness</h3>
+              <p className="mt-3 text-sm leading-relaxed text-paper/65">
+                医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ハーネス。
+                版管理したケース、明示的な検査、CIゲート。
+              </p>
+              <span className="mt-4 inline-block text-sm font-bold text-gold">リポジトリを見る →</span>
+            </a>
+          </div>
         </div>
       </section>
 
