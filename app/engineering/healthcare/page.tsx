@@ -1,0 +1,262 @@
+"use client";
+
+import NeutronLogo from "../../../components/NeutronLogo";
+import { Reveal, usePhiReveal } from "../../../components/Reveal";
+
+const MAIL =
+  "mailto:neutron.aoki@gmail.com?subject=%E5%8C%BB%E7%99%82SaaS%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87";
+
+const CAPABILITIES = [
+  {
+    t: "予約・受付・問い合わせ",
+    d: "電話前提の導線を、Webと自動化で置き換えます。変更・キャンセル・問い合わせを、現場の負担なく回す形に。",
+  },
+  {
+    t: "シフト・勤務管理",
+    d: "制約で組めないとき、どこが何名足りないかを説明し、修復ルートを提示します。夜勤・明け・連続勤務を前提に。",
+  },
+  {
+    t: "記録・連携・集計",
+    d: "入力の負荷を下げ、あとから監査できる形で残します。手作業の突合と転記を減らします。",
+  },
+  {
+    t: "AIの評価・導入",
+    d: "誤案内・情報漏洩・危険な操作を、リリース前に測る仕組みを用意します。根拠と再現性のある評価です。",
+  },
+];
+
+const PROCESS = [
+  { no: "01", t: "2週間の診断", d: "業務フローと制約を伺い、1枚の計画に落とします。" },
+  { no: "02", t: "試作（合成データ）", d: "実患者データを使わず、動く形で検証します。" },
+  { no: "03", t: "本番化", d: "NDA、アクセス制御、監査ログを前提に整備します。" },
+  { no: "04", t: "引き継ぎ", d: "手順と設計判断を文書化して渡します。" },
+];
+
+const FAQ = [
+  {
+    q: "電子カルテとの連携は可能ですか？",
+    a: "ベンダーの公開API・CSV・帳票など、接続可能な経路を前提に設計します。まずは読み取りから始め、書き込みは権限と監査を確認してからにします。",
+  },
+  {
+    q: "レセプト（診療報酬請求）は扱えますか？",
+    a: "請求そのものは専門ベンダーの領域です。周辺の突合・確認・集計など、手作業を減らす部分から支援します。",
+  },
+  {
+    q: "患者データの扱いは？",
+    a: "初期フェーズでは実患者データを扱わず、合成データで検証します。本番接続は先方の管理下で、最小権限と監査ログを前提にします。",
+  },
+  {
+    q: "医療機器プログラムの規制対応は？",
+    a: "該当するかどうかの一次整理はできますが、薬事申請の代行は行いません。必要な場合は専門のコンサルタントと連携する前提で進めます。",
+  },
+];
+
+export default function HealthcarePage() {
+  usePhiReveal();
+
+  return (
+    <main className="overflow-x-clip bg-deep text-paper">
+      <nav className="sticky top-0 z-20 border-b border-gold/15 bg-deep/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-phi items-center justify-between px-5 py-3">
+          <a href="/" aria-label="Neutron トップ">
+            <NeutronLogo size={150} tagline={false} />
+          </a>
+          <div className="hidden items-center gap-6 text-sm text-paper/70 md:flex">
+            <a className="transition hover:text-gold" href="/engineering">開発受託</a>
+            <a className="text-gold" href="/engineering/healthcare">医療</a>
+            <a className="transition hover:text-gold" href="/engineering/en">EN</a>
+            <a className="transition hover:text-gold" href="#contact">相談</a>
+          </div>
+          <a href={MAIL} className="btn-gold cta-shine rounded-md px-5 py-2 text-sm font-bold">
+            相談する
+          </a>
+        </div>
+      </nav>
+
+      <header className="relative overflow-hidden border-b border-gold/15">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_460px_at_50%_8%,rgba(201,168,106,.10),transparent_65%)]" />
+        <div className="relative mx-auto max-w-phi px-5 py-20 md:py-28">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">FOR HEALTHCARE / MEDICAL SAAS</span>
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
+              医療の現場を、<br className="hidden md:block" />知っている開発者。
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
+              看護師として10年。いまはフルスペクトラムエンジニアとして、医療・ヘルスケアの
+              プロダクトを一人で作ります。制約・例外・監査証跡まで、現場の言葉で設計します。
+            </p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <a href={MAIL} className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
+                医療SaaSの開発を相談する
+              </a>
+              <a href="#work" className="btn-ghost rounded-md px-8 py-3">実績を見る</a>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
+              {["電子カルテ", "予約・受付", "シフト・勤務", "記録・連携", "AI評価"].map((t) => (
+                <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </header>
+
+      <section className="border-b border-gold/15">
+        <div className="mx-auto grid max-w-phi gap-4 px-5 py-14 md:grid-cols-3 md:py-20">
+          {[
+            { t: "現場が使えないは、設計の問題", d: "要件を写すだけでは、現場は回りません。入力の順序、例外の逃げ道、監査の残し方まで設計します。" },
+            { t: "制約を前提にする", d: "夜勤、明け、連続勤務、資格、人員配置。制約を後から足すのではなく、最初からモデルに入れます。" },
+            { t: "説明できる形で残す", d: "なぜその結果になったかを、画面とログの両方で説明できるようにします。" },
+          ].map((v, i) => (
+            <Reveal key={v.t} kind={i === 1 ? "gravity" : i === 0 ? "left" : "right"}>
+              <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
+                <p className="text-sm font-bold text-gold">{v.t}</p>
+                <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">WHAT WE BUILD</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">できること</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {CAPABILITIES.map((c) => (
+              <div key={c.t} className="rounded-2xl border border-gold/20 bg-card/50 p-7">
+                <p className="font-bold">{c.t}</p>
+                <p className="mt-3 text-sm leading-relaxed text-paper/65">{c.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">WORK</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療・規制領域の実績</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <a
+              href="https://hisashi9899.github.io/memeShift-portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
+            >
+              <span className="text-[11px] tracking-phi text-gold">医療・介護 / シフト作成</span>
+              <h3 className="mt-2 text-xl font-extrabold">memeShift</h3>
+              <p className="mt-3 text-sm leading-relaxed text-paper/65">
+                クリニック向けのシフト作成。制約で組めないとき、どこが何名足りないかを説明し、
+                修復ルートを提示します。Next.js 14・Laravel・独立したPHPスケジューラ・Docker・CI。
+              </p>
+              <span className="mt-4 inline-block text-sm font-bold text-gold">デモを見る →</span>
+            </a>
+            <a
+              href="https://github.com/Hisashi9899/ai-eval-harness"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
+            >
+              <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
+              <h3 className="mt-2 text-xl font-extrabold">ai-eval-harness</h3>
+              <p className="mt-3 text-sm leading-relaxed text-paper/65">
+                医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ハーネス。
+                版管理したケース、明示的な検査、CIゲート。
+              </p>
+              <span className="mt-4 inline-block text-sm font-bold text-gold">リポジトリを見る →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">PROCESS</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">進め方</h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-4">
+            {PROCESS.map((p) => (
+              <div key={p.no} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                <span className="text-xs tracking-phi text-gold">{p.no}</span>
+                <p className="mt-2 font-bold">{p.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-paper/60">{p.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">DATA &amp; COMPLIANCE</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">データの扱い</h2>
+            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-paper/70">
+              <li>・初期フェーズでは実患者データを扱わず、合成データで検証します。</li>
+              <li>・本番接続は先方の管理下で行い、最小権限と監査ログを前提にします。</li>
+              <li>・NDAの締結、アクセス範囲の文書化、作業環境の分離を行います。</li>
+              <li>・公開している実績には、実在の人物・施設・患者データを含みません。</li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">FAQ</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">よくある質問</h2>
+          </Reveal>
+          <div className="mt-8 divide-y divide-gold/15 border-y border-gold/15">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold">
+                  <span>{f.q}</span>
+                  <span className="text-gold transition group-open:rotate-45">＋</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-paper/65">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">CONTACT</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療SaaSの開発相談</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
+              まずは現状の業務フローと制約をお聞かせください。2週間で何を検証できるかを1枚にしてお返しします。
+              メールで完結できます。
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <a href={MAIL} className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
+                メールで相談する
+              </a>
+              <a href="/engineering" className="btn-ghost rounded-md px-8 py-3">
+                開発受託の全体像
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <footer className="mx-auto max-w-phi px-5 py-10 text-[11px] text-paper/40">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <span>© {new Date().getFullYear()} Neutron</span>
+          <div className="flex gap-5">
+            <a className="hover:text-gold" href="/engineering">開発受託</a>
+            <a className="hover:text-gold" href="/engineering/en">English</a>
+            <a className="hover:text-gold" href="/">トップ</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}

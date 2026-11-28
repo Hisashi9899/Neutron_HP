@@ -102,7 +102,8 @@ export default function EngineeringPage() {
           </a>
           <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
             <a className="text-gold" href="/engineering">開発受託</a>
-            <a className="transition hover:text-gold" href="/crypto-engine">プロダクト</a>
+            <a className="transition hover:text-gold" href="/engineering/healthcare">医療</a>
+            <a className="transition hover:text-gold" href="/engineering/en">EN</a>
             <a className="transition hover:text-gold" href="#work">実績</a>
             <a className="transition hover:text-gold" href="#contact">お問い合わせ</a>
           </div>
@@ -196,8 +197,13 @@ export default function EngineeringPage() {
           <Reveal>
             <span className="text-sm tracking-phi text-gold">SERVICES</span>
             <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">提供内容</h2>
-            <p className="mt-3 max-w-2xl text-sm text-paper/60">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/60">
               価格は目安です。スコープを確定したうえで、固定の見積もりをお出しします。
+            </p>
+            <p className="mt-2 text-sm text-paper/60">
+              医療・ヘルスケアの開発は
+              <a className="text-gold underline underline-offset-4" href="/engineering/healthcare">専用ページ</a>
+              をご覧ください。
             </p>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
