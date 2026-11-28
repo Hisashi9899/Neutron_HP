@@ -52,7 +52,7 @@ export default function StructureDiagram() {
         })}
 
         <text x="28" y="252" fill={GOLD} fontSize="12" fontWeight="700">
-          同じ予算でも、実装に届くのは約半分。
+          減った分は、管理費・利益・再委託費へ。
         </text>
 
         <line x1="28" y1="270" x2="470" y2="270" stroke="rgba(201,168,106,0.14)" />
@@ -91,7 +91,6 @@ export default function StructureDiagram() {
         <rect x="568" y="194" width="444" height="10" fill={GOLD} opacity="0.78" />
         <text x="568" y="222" fill={PAPER} fontSize="11" fontWeight="700">最初の動く形: 2週間</text>
 
-        <path d="M1012 258 C1012 282 940 282 940 258" fill="none" stroke={GOLD} strokeWidth="1.5" />
         <text x="568" y="266" fill={GOLD} fontSize="11" fontWeight="700">変更は同じ週に反映</text>
 
         <g fill={PAPER} fontSize="11">
