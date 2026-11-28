@@ -77,7 +77,7 @@ export default function RequirementDrift() {
 
             {i < LAYERS.length - 1 && (
               <div className="py-1 pl-[6px] md:pl-[180px]" aria-hidden="true">
-                <span className="text-xs text-gold/40">↓</span>
+                <span className="text-sm text-gold/60">↓</span>
               </div>
             )}
           </li>
