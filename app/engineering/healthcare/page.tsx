@@ -90,6 +90,7 @@ export default function HealthcarePage() {
                 医療SaaSの開発を相談する
               </a>
               <a href="#work" className="btn-ghost rounded-md px-8 py-3">実績を見る</a>
+              <a href="#why" className="btn-ghost rounded-md px-8 py-3">なぜ一人か</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
               {["電子カルテ", "予約・受付", "シフト・勤務", "記録・連携", "AI評価"].map((t) => (
@@ -170,6 +171,117 @@ export default function HealthcarePage() {
               <span className="mt-4 inline-block text-sm font-bold text-gold">リポジトリを見る →</span>
             </a>
           </div>
+        </div>
+      </section>
+
+      <section id="why" className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">WHY NEUTRON</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+              外注先を一社増やすのではなく、<br className="hidden md:block" />責任者を一人にする。
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              医療DXの失敗は、技術よりも「現場とのズレ」と「分業の隙間」で起きます。
+              Neutron は、看護10年の現場感覚と、設計から運用までの一人責任で、その2つを同時に減らします。
+            </p>
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { t: "コスト", d: "分業の人数分、管理・調整・品質保証のコストが乗ります。一人なら、その層がありません。" },
+              { t: "コミュニケーション", d: "翻訳者がいない。現場の言葉が、そのまま設計に入ります。" },
+              { t: "現場適合", d: "例外、夜勤、紙の併用。現場の現実を、最初からモデルに入れます。" },
+            ].map((v) => (
+              <div key={v.t} className="rounded-2xl border border-gold/20 bg-card/50 p-7">
+                <p className="text-sm font-bold text-gold">{v.t}</p>
+                <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>
+              </div>
+            ))}
+          </div>
+
+          <Reveal className="mt-10">
+            <div className="overflow-x-auto rounded-2xl border border-gold/25">
+              <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="bg-deep2/80 text-paper/80">
+                    <th className="px-5 py-4 font-bold">比較軸</th>
+                    <th className="px-5 py-4 font-bold">一般的な開発会社</th>
+                    <th className="px-5 py-4 font-bold text-gold">Neutron（一人）</th>
+                  </tr>
+                </thead>
+                <tbody className="text-paper/70">
+                  <tr className="border-t border-gold/15">
+                    <td className="px-5 py-4">体制</td>
+                    <td className="px-5 py-4">PM・デザイナー・エンジニア2〜3名・インフラ</td>
+                    <td className="px-5 py-4 text-paper/85">1名（設計〜運用）</td>
+                  </tr>
+                  <tr className="border-t border-gold/15">
+                    <td className="px-5 py-4">月額の目安</td>
+                    <td className="px-5 py-4">4〜5人月で ¥3.0〜4.5M</td>
+                    <td className="px-5 py-4 text-paper/85">¥0.8〜1.0M</td>
+                  </tr>
+                  <tr className="border-t border-gold/15">
+                    <td className="px-5 py-4">最初に動くものが出るまで</td>
+                    <td className="px-5 py-4">6〜10週間</td>
+                    <td className="px-5 py-4 text-paper/85">2週間</td>
+                  </tr>
+                  <tr className="border-t border-gold/15">
+                    <td className="px-5 py-4">仕様変更</td>
+                    <td className="px-5 py-4">見積 → 承認 → 実装の往復</td>
+                    <td className="px-5 py-4 text-paper/85">週次で調整</td>
+                  </tr>
+                  <tr className="border-t border-gold/15">
+                    <td className="px-5 py-4">現場との接点</td>
+                    <td className="px-5 py-4">PM経由（翻訳が入る）</td>
+                    <td className="px-5 py-4 text-paper/85">直接</td>
+                  </tr>
+                  <tr className="border-t border-gold/15">
+                    <td className="px-5 py-4">引き継ぎ</td>
+                    <td className="px-5 py-4">担当者に依存しやすい</td>
+                    <td className="px-5 py-4 text-paper/85">文書＋リポジトリで納品</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-[11px] leading-relaxed text-paper/45">
+              ※ 単価¥900k/人月・4〜5人月で試算した目安です。規模・要件・既存契約により変動します。
+              大規模な一括開発や24時間運用の即時立上げは、一人よりも体制を組む方が適切です。
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-12">
+            <h3 className="text-xl font-extrabold md:text-2xl">医療DXが失敗する4つの原因</h3>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {[
+                { n: "01", t: "例外が仕様に載らない", d: "夜勤、代理入力、紙の併用。現場の例外が要件から抜け、導入後に「使えない」となります。" },
+                { n: "02", t: "翻訳者を通すうちに要件が劣化", d: "現場 → PM → エンジニアの間に、意図が削られていきます。" },
+                { n: "03", t: "ベンダー分業で連携が詰まる", d: "予約・カルテ・請求が別ベンダー。連携部分が誰の責任でもなくなり、そこで止まります。" },
+                { n: "04", t: "変更コストが高く、改善が止まる", d: "1回の変更に数週間。現場が改善を諦め、使われないシステムが残ります。" },
+              ].map((c) => (
+                <div key={c.n} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                  <span className="text-xs tracking-phi text-gold">{c.n}</span>
+                  <p className="mt-2 font-bold">{c.t}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/60">{c.d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-6">
+              <p className="text-sm font-bold text-gold">Neutron の対処</p>
+              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-paper/70">
+                <li>・看護10年の現場感覚で、例外と運用まで聞き取る</li>
+                <li>・2週間で触れる形を出し、現場の反応で直す</li>
+                <li>・設計から運用まで一人で持つため、連携の隙間がない</li>
+                <li>・監査ログ・権限・説明可能性を、最初から設計に入れる</li>
+                <li>・設計判断と手順を文書化し、属人化を避けて納品する</li>
+              </ul>
+            </div>
+            <p className="mt-6 text-sm leading-relaxed text-paper/60">
+              一方で、次のような場合は一人が最適ではありません。
+              24時間365日の大規模運用を即時必要とする、複数ベンダーの契約が固定されている、
+              数十人月の一括開発。その場合は、協力会社との連携や段階分割をご提案します。
+            </p>
+          </Reveal>
         </div>
       </section>
 
