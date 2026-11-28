@@ -2,6 +2,7 @@
 
 import NeutronLogo from "../../../components/NeutronLogo";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
+import StructureDiagram from "../../../components/StructureDiagram";
 
 const MAIL =
   "mailto:neutron.aoki@gmail.com?subject=%E5%8C%BB%E7%99%82SaaS%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87";
@@ -299,29 +300,7 @@ export default function HealthcarePage() {
           </Reveal>
 
           <Reveal className="mt-8">
-            <div className="grid gap-3 md:grid-cols-4">
-              {[
-                { t: "発注者", r: "現場・経営", p: 100, note: "予算" },
-                { t: "元請け", r: "営業・PM", p: 75, note: "管理費・利益" },
-                { t: "二次請け", r: "設計・管理", p: 58, note: "再委託費" },
-                { t: "三次請け", r: "実装", p: 45, note: "実装工数" },
-              ].map((l, i) => (
-                <div key={l.t} className="rounded-2xl border border-gold/20 bg-card/50 p-5">
-                  <div className="flex items-baseline justify-between">
-                    <p className="text-sm font-bold">{l.t}</p>
-                    <span className="text-[10px] tracking-phi text-paper/45">{l.note}</span>
-                  </div>
-                  <p className="mt-1 text-[11px] text-paper/50">{l.r}</p>
-                  <div className="mt-4 h-1.5 w-full rounded-full bg-white/10">
-                    <div
-                      className={`h-1.5 rounded-full ${i === 3 ? "bg-gold" : "bg-gold/40"}`}
-                      style={{ width: `${l.p}%` }}
-                    />
-                  </div>
-                  <p className="mt-2 text-[11px] text-paper/45">請負額の目安 {l.p}%</p>
-                </div>
-              ))}
-            </div>
+            <StructureDiagram />
             <p className="mt-3 text-[11px] leading-relaxed text-paper/45">
               ※ 割合は構造を示すための例です。実際の水準は契約・規模・工程により異なります。
               各層で管理費・利益・再委託費が乗るため、実装に届く金額は小さくなります。
