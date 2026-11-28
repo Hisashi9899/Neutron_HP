@@ -7,9 +7,10 @@ import { PRODUCTS } from "../lib/flow";
 
 const MENU = [
   { no: "01", title: "プロダクト", desc: "会社Neutronが販売する製品。24時間働くトレードの頭脳。", href: "/crypto-engine", cta: "cryptoEngineを見る →", hot: true },
-  { no: "02", title: "会社概要", desc: "中性子星の密度・真理・美を美学とする会社。", href: "#company", cta: "会社を知る →", hot: false },
-  { no: "03", title: "技術と美学", desc: "フルスペクトラムの技術力・純度100%の構造・真理へのこだわり。", href: "#philosophy", cta: "美学を読む →", hot: false },
-  { no: "04", title: "お問い合わせ", desc: "取材・提携はこちらから。", href: "#contact", cta: "連絡する →", hot: false },
+  { no: "02", title: "開発受託", desc: "企画・設計・実装・インフラ・CI/CDまで、一人で完結するソフトウェア開発。", href: "/engineering", cta: "開発の相談をする →", hot: false },
+  { no: "03", title: "会社概要", desc: "中性子星の密度・真理・美を美学とする会社。", href: "#company", cta: "会社を知る →", hot: false },
+  { no: "04", title: "技術と美学", desc: "フルスペクトラムの技術力・純度100%の構造・真理へのこだわり。", href: "#philosophy", cta: "美学を読む →", hot: false },
+  { no: "05", title: "お問い合わせ", desc: "取材・提携はこちらから。", href: "#contact", cta: "連絡する →", hot: false },
 ];
 
 export default function GatePage() {
@@ -28,6 +29,7 @@ export default function GatePage() {
         <div className="mx-auto flex max-w-phi items-center justify-between px-5 py-3">
           <a href="/" aria-label="Neutron トップ"><NeutronLogo size={150} tagline={false} /></a>
           <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
+            <a className="transition hover:text-gold" href="/engineering">開発受託</a>
             <a className="transition hover:text-gold" href="#menu">メニュー</a>
             <a className="transition hover:text-gold" href="#products">プロダクト</a>
             <a className="transition hover:text-gold" href="#company">会社概要</a>
@@ -48,7 +50,7 @@ export default function GatePage() {
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <a href="/crypto-engine" className="btn-gold cta-shine rounded-md px-9 py-3 font-bold">プロダクトを見る</a>
-              <a href="#menu" className="btn-ghost rounded-md px-9 py-3">メニューへ</a>
+              <a href="/engineering" className="btn-ghost rounded-md px-9 py-3">開発の相談</a>
             </div>
           </Reveal>
           <p className="mt-14 animate-bounce text-[11px] tracking-phi text-paper/40">SCROLL</p>
