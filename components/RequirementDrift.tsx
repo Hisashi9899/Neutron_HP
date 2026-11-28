@@ -76,8 +76,17 @@ export default function RequirementDrift() {
             </div>
 
             {i < LAYERS.length - 1 && (
-              <div className="py-1 pl-[6px] md:pl-[180px]" aria-hidden="true">
-                <span className="text-sm text-gold/60">↓</span>
+              <div className="py-1.5 pl-[6px] md:pl-[186px]" aria-hidden="true">
+                <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
+                  <path
+                    d="M7 0v11M3 8.5L7 13l4-4.5"
+                    stroke="#C9A86A"
+                    strokeOpacity="0.55"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
             )}
           </li>
