@@ -109,7 +109,7 @@ export default function EngineeringEnPage() {
           <Reveal>
             <span className="text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
-              Zero to shipped,<br className="hidden md:block" /> by one owner.
+              Zero to shipped,<br /> by one owner.
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
               I design, build and ship web apps, APIs and AI systems end to end:

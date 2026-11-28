@@ -66,3 +66,8 @@ p, li, td, th {
 h1, h2, h3 {
   text-wrap: balance;
 }
+
+/* 固定ナビがあるため、アンカー移動時に見出しが隠れないようにする */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}

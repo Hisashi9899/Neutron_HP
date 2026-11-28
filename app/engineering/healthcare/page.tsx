@@ -4,6 +4,7 @@ import NeutronLogo from "../../../components/NeutronLogo";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
 import StructureDiagram from "../../../components/StructureDiagram";
 import RequirementDrift from "../../../components/RequirementDrift";
+import ComparisonTable from "../../../components/ComparisonTable";
 
 const MAIL =
   "mailto:neutron.aoki@gmail.com?subject=%E5%8C%BB%E7%99%82SaaS%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87";
@@ -81,7 +82,7 @@ export default function HealthcarePage() {
           <Reveal>
             <span className="text-sm tracking-phi text-gold">FOR HEALTHCARE / MEDICAL SAAS</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
-              医療の現場を、<br className="hidden md:block" />知っている開発者。
+              医療の現場を、<br />知っている開発者。
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
               看護師として10年。いまはフルスペクトラムエンジニアとして、医療・ヘルスケアの
@@ -147,49 +148,7 @@ export default function HealthcarePage() {
           </div>
 
           <Reveal className="mt-10">
-            <div className="overflow-x-auto rounded-2xl border border-gold/25">
-              <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-                <thead>
-                  <tr className="bg-deep2/80 text-paper/80">
-                    <th className="px-5 py-4 font-bold">比較軸</th>
-                    <th className="px-5 py-4 font-bold">一般的な開発会社</th>
-                    <th className="px-5 py-4 font-bold text-gold">Neutron（一人）</th>
-                  </tr>
-                </thead>
-                <tbody className="text-paper/70">
-                  <tr className="border-t border-gold/15">
-                    <td className="px-5 py-4">体制</td>
-                    <td className="px-5 py-4">PM・デザイナー・エンジニア2〜3名・インフラ</td>
-                    <td className="px-5 py-4 text-paper/85">1名（設計〜運用）</td>
-                  </tr>
-                  <tr className="border-t border-gold/15">
-                    <td className="px-5 py-4">月額の目安</td>
-                    <td className="px-5 py-4">4〜5人月で ¥3.0〜4.5M</td>
-                    <td className="px-5 py-4 text-paper/85">¥0.8〜1.0M</td>
-                  </tr>
-                  <tr className="border-t border-gold/15">
-                    <td className="px-5 py-4">最初に動くものが出るまで</td>
-                    <td className="px-5 py-4">6〜10週間</td>
-                    <td className="px-5 py-4 text-paper/85">2週間</td>
-                  </tr>
-                  <tr className="border-t border-gold/15">
-                    <td className="px-5 py-4">仕様変更</td>
-                    <td className="px-5 py-4">見積 → 承認 → 実装の往復</td>
-                    <td className="px-5 py-4 text-paper/85">週次で調整</td>
-                  </tr>
-                  <tr className="border-t border-gold/15">
-                    <td className="px-5 py-4">現場との接点</td>
-                    <td className="px-5 py-4">PM経由（翻訳が入る）</td>
-                    <td className="px-5 py-4 text-paper/85">直接</td>
-                  </tr>
-                  <tr className="border-t border-gold/15">
-                    <td className="px-5 py-4">引き継ぎ</td>
-                    <td className="px-5 py-4">担当者に依存しやすい</td>
-                    <td className="px-5 py-4 text-paper/85">文書＋リポジトリで納品</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <ComparisonTable />
             <p className="mt-3 text-[11px] leading-relaxed text-paper/45">
               ※ 単価¥900k/人月・4〜5人月で試算した目安です。規模・要件・既存契約により変動します。
               大規模な一括開発や24時間運用の即時立上げは、一人よりも体制を組む方が適切です。
