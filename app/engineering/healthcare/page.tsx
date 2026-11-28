@@ -297,6 +297,9 @@ export default function HealthcarePage() {
               層ごとに管理費と利益が乗り、要件は言い換えられ、変更は承認の往復になります。
               これは特定の会社の問題ではなく、構造の性質です。
             </p>
+            <p className="mt-5 text-base font-extrabold text-gold md:text-lg">
+              同じ予算でも、実装に届くのは約半分。変更は層を往復して数週間。
+            </p>
           </Reveal>
 
           <Reveal className="mt-8">
