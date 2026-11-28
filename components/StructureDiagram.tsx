@@ -244,11 +244,11 @@ export default function StructureDiagram({ locale = "ja" }: { locale?: Locale })
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-2 lg:hidden">
+      <div className="grid gap-4 md:grid-cols-2 xl:hidden">
         <MultiCard t={t} />
         <OneCard t={t} locale={locale} />
       </div>
-      <div className="hidden lg:block">
+      <div className="hidden xl:block">
         <SvgDiagram t={t} locale={locale} />
       </div>
     </>

@@ -11,7 +11,7 @@ export default function ComparisonTable() {
   return (
     <>
       {/* mobile: stacked cards */}
-      <div className="space-y-3 md:hidden">
+      <div className="grid gap-3 md:grid-cols-2 lg:hidden">
         {ROWS.map((r) => (
           <div key={r.axis} className="rounded-xl border border-gold/20 bg-card/40 p-4">
             <p className="text-xs font-bold text-gold">{r.axis}</p>
@@ -30,7 +30,7 @@ export default function ComparisonTable() {
       </div>
 
       {/* desktop: table */}
-      <div className="hidden overflow-x-auto rounded-2xl border border-gold/25 md:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-gold/25 lg:block">
         <table className="w-full min-w-[720px] border-collapse text-left text-sm">
           <thead>
             <tr className="bg-deep2/80 text-paper/80">
