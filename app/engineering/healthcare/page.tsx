@@ -251,13 +251,12 @@ export default function HealthcarePage() {
           </Reveal>
 
           <Reveal className="mt-12">
-            <h3 className="text-xl font-extrabold md:text-2xl">医療DXが失敗する4つの原因</h3>
+            <h3 className="text-xl font-extrabold md:text-2xl">医療DXが失敗する3つの原因</h3>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {[
                 { n: "01", t: "例外が仕様に載らない", d: "夜勤、代理入力、紙の併用。現場の例外が要件から抜け、導入後に「使えない」となります。" },
                 { n: "02", t: "翻訳者を通すうちに要件が劣化", d: "現場 → PM → エンジニアの間に、意図が削られていきます。" },
                 { n: "03", t: "ベンダー分業で連携が詰まる", d: "予約・カルテ・請求が別ベンダー。連携部分が誰の責任でもなくなり、そこで止まります。" },
-                { n: "04", t: "変更コストが高く、改善が止まる", d: "1回の変更に数週間。現場が改善を諦め、使われないシステムが残ります。" },
               ].map((c) => (
                 <div key={c.n} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
                   <span className="text-xs tracking-phi text-gold">{c.n}</span>
@@ -280,6 +279,119 @@ export default function HealthcarePage() {
               一方で、次のような場合は一人が最適ではありません。
               24時間365日の大規模運用を即時必要とする、複数ベンダーの契約が固定されている、
               数十人月の一括開発。その場合は、協力会社との連携や段階分割をご提案します。
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="structure" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">STRUCTURE</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+              外注費が膨らむ理由は、<br className="hidden md:block" />技術ではなく「層」にあります。
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              日本の受託開発では、元請け → 下請け → 再下請けと層が重なります。
+              層ごとに管理費と利益が乗り、要件は言い換えられ、変更は承認の往復になります。
+              これは特定の会社の問題ではなく、構造の性質です。
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-8">
+            <div className="grid gap-3 md:grid-cols-4">
+              {[
+                { t: "発注者", r: "現場・経営", p: 100, note: "予算" },
+                { t: "元請け", r: "営業・PM", p: 75, note: "管理費・利益" },
+                { t: "二次請け", r: "設計・管理", p: 58, note: "再委託費" },
+                { t: "三次請け", r: "実装", p: 45, note: "実装工数" },
+              ].map((l, i) => (
+                <div key={l.t} className="rounded-2xl border border-gold/20 bg-card/50 p-5">
+                  <div className="flex items-baseline justify-between">
+                    <p className="text-sm font-bold">{l.t}</p>
+                    <span className="text-[10px] tracking-phi text-paper/45">{l.note}</span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-paper/50">{l.r}</p>
+                  <div className="mt-4 h-1.5 w-full rounded-full bg-white/10">
+                    <div
+                      className={`h-1.5 rounded-full ${i === 3 ? "bg-gold" : "bg-gold/40"}`}
+                      style={{ width: `${l.p}%` }}
+                    />
+                  </div>
+                  <p className="mt-2 text-[11px] text-paper/45">請負額の目安 {l.p}%</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-[11px] leading-relaxed text-paper/45">
+              ※ 割合は構造を示すための例です。実際の水準は契約・規模・工程により異なります。
+              各層で管理費・利益・再委託費が乗るため、実装に届く金額は小さくなります。
+            </p>
+          </Reveal>
+
+          <Reveal className="mt-12">
+            <h3 className="text-xl font-extrabold md:text-2xl">層が増えると、何が起きるか</h3>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {[
+                {
+                  n: "01",
+                  t: "コストの積み上げ",
+                  d: "各層が管理費と利益を乗せます。同じ成果物でも、層の数だけ価格が上がります。",
+                },
+                {
+                  n: "02",
+                  t: "要件の劣化",
+                  d: "現場の言葉が、層ごとに仕様書へ言い換えられます。例外やニュアンスが削られ、導入後に「違う」となります。",
+                },
+                {
+                  n: "03",
+                  t: "変更の遅さ",
+                  d: "変更は層を往復します。見積 → 承認 → 再委託 → 実装で、小さな変更に数週間かかります。",
+                },
+                {
+                  n: "04",
+                  t: "期間の長期化",
+                  d: "各層のキックオフ、レビュー、結合テストが直列に並びます。待ち時間が工程に埋め込まれます。",
+                },
+                {
+                  n: "05",
+                  t: "責任の空白",
+                  d: "予約・カルテ・請求が別ベンダーだと、連携部分が誰の担当でもなくなります。そこで止まります。",
+                },
+                {
+                  n: "06",
+                  t: "改善の停止",
+                  d: "変更が高く遅いので、現場が改善を諦めます。使われないシステムが残ります。",
+                },
+              ].map((c) => (
+                <div key={c.n} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                  <span className="text-xs tracking-phi text-gold">{c.n}</span>
+                  <p className="mt-2 font-bold">{c.t}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/60">{c.d}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal className="mt-10">
+            <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7">
+              <p className="text-sm font-bold text-gold">一人なら、層がありません。</p>
+              <div className="mt-4 grid gap-3 md:grid-cols-3">
+                {[
+                  { t: "発注者 ↔ 実装者", d: "間に営業もPMも入らない。現場の言葉が直接届きます。" },
+                  { t: "変更は会話1回", d: "仕様変更の往復がなく、判断と実装が同じ週に進みます。" },
+                  { t: "コストは実装に集中", d: "管理費・再委託費が乗らない分、時間と品質に回せます。" },
+                ].map((v) => (
+                  <div key={v.t} className="rounded-xl border border-gold/20 bg-white/[0.02] p-4">
+                    <p className="text-sm font-bold">{v.t}</p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-paper/60">{v.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-paper/60">
+              ただし、多重下請けは大規模・長期・複数社の調整では合理的な仕組みです。
+              問題は、小〜中規模の医療DXにその構造をそのまま持ち込むと、
+              管理のオーバーヘッドが成果物より大きくなることです。
             </p>
           </Reveal>
         </div>
