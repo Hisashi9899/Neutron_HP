@@ -3,6 +3,7 @@
 import NeutronLogo from "../../../components/NeutronLogo";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
 import StructureDiagram from "../../../components/StructureDiagram";
+import RequirementDrift from "../../../components/RequirementDrift";
 
 const MAIL =
   "mailto:neutron.aoki@gmail.com?subject=%E5%8C%BB%E7%99%82SaaS%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87";
@@ -352,6 +353,10 @@ export default function HealthcarePage() {
                 </div>
               ))}
             </div>
+          </Reveal>
+
+          <Reveal className="mt-8">
+            <RequirementDrift />
           </Reveal>
 
           <Reveal className="mt-10">
