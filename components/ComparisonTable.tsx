@@ -7,26 +7,48 @@ const ROWS = [
   { axis: "引き継ぎ", a: "担当者に依存しやすい", b: "文書＋リポジトリで納品" },
 ];
 
+function Cards() {
+  return (
+    <div className="grid gap-3 md:grid-cols-2">
+      {ROWS.map((r) => (
+        <div key={r.axis} className="rounded-xl border border-gold/20 bg-card/40 p-4">
+          <p className="text-xs font-bold text-gold">{r.axis}</p>
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            <div>
+              <p className="text-[10px] text-paper/40">一般的な開発会社</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-paper/60">{r.a}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-gold/70">Neutron（一人）</p>
+              <p className="mt-1 text-[12px] leading-relaxed text-paper/85">{r.b}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ComparisonTable() {
   return (
     <>
-      {/* mobile: stacked cards */}
-      <div className="grid gap-3 md:grid-cols-2 lg:hidden">
-        {ROWS.map((r) => (
-          <div key={r.axis} className="rounded-xl border border-gold/20 bg-card/40 p-4">
-            <p className="text-xs font-bold text-gold">{r.axis}</p>
-            <div className="mt-2 grid grid-cols-2 gap-3">
-              <div>
-                <p className="text-[10px] text-paper/40">一般的な開発会社</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-paper/60">{r.a}</p>
-              </div>
-              <div>
-                <p className="text-[10px] text-gold/70">Neutron（一人）</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-paper/85">{r.b}</p>
-              </div>
-            </div>
-          </div>
-        ))}
+      {/* phone: collapsed by default so the page stays short */}
+      <details className="group rounded-2xl border border-gold/25 bg-card/30 md:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-sm font-bold [&::-webkit-details-marker]:hidden">
+          <span>比較表を見る（6項目）</span>
+          <span className="text-gold transition group-open:rotate-45">＋</span>
+        </summary>
+        <div className="px-3 pb-3">
+          <p className="px-1 pb-2 text-[10px] text-paper/40">
+            一般的な開発会社と Neutron の比較
+          </p>
+          <Cards />
+        </div>
+      </details>
+
+      {/* tablet: open grid */}
+      <div className="hidden md:block lg:hidden">
+        <Cards />
       </div>
 
       {/* desktop: table */}
