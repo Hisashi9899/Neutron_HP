@@ -93,7 +93,7 @@ export default function HealthcarePage() {
               医療の現場を、<br />知っている開発者。
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
-              看護師として10年。いまは一人のフルスペクトラムエンジニアとして、医療・介護の現場に伺い、
+              <span className="whitespace-nowrap">看護師として10年</span>。いまは一人のフルスペクトラムエンジニアとして、医療・介護の現場に伺い、
               業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの
               ソフトウェアを作ります。伴走型・完全オーダーメイドです。
             </p>

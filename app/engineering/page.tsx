@@ -128,7 +128,7 @@ export default function EngineeringPage() {
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
               伴走型・完全オーダーメイドのソフトウェア開発です。医療・介護の現場に伺い、
               業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの形に作ります。
-              看護師10年、一人のフルスペクトラムエンジニアが設計から運用まで担当します。
+              <span className="whitespace-nowrap">看護師10年</span>、一人のフルスペクトラムエンジニアが設計から運用まで担当します。
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="mailto:neutron.aoki@gmail.com?subject=%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
@@ -340,8 +340,8 @@ export default function EngineeringPage() {
             <span className="text-sm tracking-phi text-gold">CONTACT</span>
             <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">相談する</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
-              まずは課題と制約をお聞かせください。2週間で何ができるかを1枚にしてお返しします。
-              メールで完結できます（通話が難しい場合もご相談ください）。
+              まずは現場の課題と制約をお聞かせください。必要に応じて現場に伺い、2週間で何ができるかを
+              1枚にしてお返しします。メールで完結できます（通話が難しい場合もご相談ください）。
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <a
