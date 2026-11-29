@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const TITLE = "ソフトウェア開発の受託 | Neutron";
+const TITLE = "伴走型・完全オーダーメイドのソフトウェア開発 | Neutron";
 const DESCRIPTION =
-  "企画・設計・実装・インフラ・CI/CDまで、一人で完結するフルスペクトラムエンジニアによる受託開発。医療・ヘルスケア、金融・取引、AI評価など、規制と例外の多い領域が得意です。";
+  "医療・介護の現場に伺い、業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけに作る伴走型・完全オーダーメイド開発。看護師10年のフルスペクトラムエンジニアが設計から運用まで担当します。東京拠点・全国対応。";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -23,7 +23,7 @@ const STRUCTURED_DATA = {
   "@type": "ProfessionalService",
   name: "Neutron",
   description: DESCRIPTION,
-  areaServed: "Worldwide",
+  areaServed: { "@type": "Country", name: "Japan" },
   knowsLanguage: ["ja", "en"],
   founder: {
     "@type": "Person",

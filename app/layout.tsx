@@ -16,10 +16,21 @@ const script = Great_Vibes({
   variable: "--font-script",
 });
 
+const TITLE = "Neutron — 医療・介護の伴走型オーダーメイド開発";
+const DESCRIPTION =
+  "看護師10年のフルスペクトラムエンジニアによる、伴走型・完全オーダーメイドのソフトウェア開発。医療・介護の現場に伺い、業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの形に作ります。東京拠点・全国対応。";
+
 export const metadata: Metadata = {
-  title: "Neutron — 中性子星の密度・真理・美を、プロダクトに。",
-  description:
-    "Neutron公式サイト。プロダクト「cryptoEngine（国産・完全自動可変式トレードエンジン。市場に合わせてギアや銘柄を切り替え、最適解を出し続ける）」を販売しています。",
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "Neutron",
+    type: "website",
+    locale: "ja_JP",
+  },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
 
