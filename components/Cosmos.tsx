@@ -28,6 +28,7 @@ export default function Cosmos({ variant = 2, core = true }: { variant?: 1 | 2 |
     const host = svg.parentElement as HTMLElement | null;
     if (!host) return;
     const conf = CONF[String(variant)] ?? CONF["2"];
+    const nebScale = core ? 1 : 0.45;
     let timer: number | undefined;
 
     const render = () => {
@@ -47,7 +48,7 @@ export default function Cosmos({ variant = 2, core = true }: { variant?: 1 | 2 |
 
       const neb: string[] = [];
       neb.push(
-        `<ellipse cx="${cx}" cy="${cy}" rx="${W * 0.46}" ry="${H * 0.075}" fill="url(#band)" transform="rotate(${conf.angle} ${cx} ${cy})" filter="url(#soft)" opacity="${(0.9 * conf.neb).toFixed(2)}"/>`
+        `<ellipse cx="${cx}" cy="${cy}" rx="${W * 0.46}" ry="${H * 0.075}" fill="url(#band)" transform="rotate(${conf.angle} ${cx} ${cy})" filter="url(#soft)" opacity="${(0.9 * conf.neb * nebScale).toFixed(2)}"/>`
       );
       const blobs = [
         { t: -0.3, s: 1.0, g: "nebB", o: 0.6 },
@@ -59,7 +60,7 @@ export default function Cosmos({ variant = 2, core = true }: { variant?: 1 | 2 |
         const x = cx + dx * (b.t * W);
         const y = cy + dy * (b.t * W);
         neb.push(
-          `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(W * 0.16 * b.s).toFixed(0)}" ry="${(H * 0.1 * b.s).toFixed(0)}" fill="url(#${b.g})" opacity="${(b.o * conf.neb).toFixed(2)}" transform="rotate(${conf.angle} ${x.toFixed(0)} ${y.toFixed(0)})" filter="url(#soft)"/>`
+          `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(W * 0.16 * b.s).toFixed(0)}" ry="${(H * 0.1 * b.s).toFixed(0)}" fill="url(#${b.g})" opacity="${(b.o * conf.neb * nebScale).toFixed(2)}" transform="rotate(${conf.angle} ${x.toFixed(0)} ${y.toFixed(0)})" filter="url(#soft)"/>`
         );
       }
 
@@ -124,7 +125,7 @@ export default function Cosmos({ variant = 2, core = true }: { variant?: 1 | 2 |
       window.removeEventListener("resize", onResize);
       if (timer) window.clearTimeout(timer);
     };
-  }, [variant]);
+  }, [variant, core]);
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
