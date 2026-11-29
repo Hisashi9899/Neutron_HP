@@ -45,7 +45,7 @@ const SERVICES = [
   },
   {
     no: "02",
-    title: "本番化 + CI/CD",
+    title: "本番化・運用準備",
     lead: "動くものを、運用できる形に。",
     body:
       "サーバー構成のコード化、自動テスト、監視、バックアップ、元に戻せる仕組みまで整備。変更が怖くない状態にして引き継ぎます。",
@@ -239,7 +239,7 @@ export default function EngineeringPage() {
             <span className="text-sm tracking-phi text-gold">SERVICES</span>
             <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">提供内容</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/60">
-              価格は目安です。スコープを確定したうえで、固定の見積もりをお出しします。
+              価格は目安です。内容を確定したうえで、固定の見積もりをお出しします。
             </p>
             <p className="mt-2 text-sm text-paper/60">
               医療・ヘルスケアの開発は
