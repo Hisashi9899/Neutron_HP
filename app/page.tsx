@@ -62,7 +62,7 @@ export default function GatePage() {
               <a href="#memeshift" className="btn-ghost rounded-md px-8 py-3">実績を見る</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
-              {["伴走型", "完全オーダーメイド", "医療・介護", "全国対応"].map((t) => (
+              {["テスト版から", "伴走型", "完全オーダーメイド", "全国対応"].map((t) => (
                 <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
               ))}
             </div>
@@ -99,7 +99,12 @@ export default function GatePage() {
               </Reveal>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <Reveal className="mt-6">
+            <p className="text-sm font-bold text-gold">
+              まずは2週間のテスト版。触ってもらってから、本番に進むか決められます。
+            </p>
+          </Reveal>
+          <div className="mt-6 flex flex-wrap gap-3">
             <a href="/engineering" className="btn-ghost rounded-md px-7 py-3 text-sm">
               開発受託の全体像 →
             </a>

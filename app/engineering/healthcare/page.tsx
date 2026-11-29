@@ -31,9 +31,9 @@ const CAPABILITIES = [
 
 const PROCESS = [
   { no: "01", t: "現場訪問・診断", d: "業務フローと制約を伺い、1枚の計画に落とします。" },
-  { no: "02", t: "試作（合成データ）", d: "実患者データを使わず、動く形で検証します。" },
-  { no: "03", t: "現場で試用・改善", d: "スタッフに触ってもらい、フィードバックで直します。" },
-  { no: "04", t: "本番化・引き継ぎ", d: "NDA・権限・監査ログを整え、手順と設計判断を文書化して渡します。" },
+  { no: "02", t: "テスト版（2週間）", d: "実患者データを使わず、テスト用データで動く形を作ります。" },
+  { no: "03", t: "本番の計画と見積もり", d: "テスト版に触れてもらい、本番のビジョン・費用・期間を提示します。" },
+  { no: "04", t: "本番開発・導入", d: "合意した範囲を本番へ。権限・監査ログを整え、運用まで伴走します。" },
 ];
 
 const FAQ = [
@@ -110,7 +110,7 @@ export default function HealthcarePage() {
               <a href="#why" className="btn-ghost rounded-md px-8 py-3">なぜ一人か</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
-              {["伴走型", "完全オーダーメイド", "現場訪問", "全国対応"].map((t) => (
+              {["テスト版から", "伴走型", "完全オーダーメイド", "全国対応"].map((t) => (
                 <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
               ))}
             </div>
@@ -387,7 +387,7 @@ export default function HealthcarePage() {
               <div className="mt-6 grid gap-3 md:grid-cols-4">
                 {[
                   { n: "01", t: "現場の課題", d: "看護師長が毎日シフト作成に悩んでいた" },
-                  { n: "02", t: "試作", d: "制約の説明と修復ルートを実装" },
+                  { n: "02", t: "テスト版", d: "制約の説明と修復ルートを実装" },
                   { n: "03", t: "現場で運用", d: "某住宅型有料老人ホームの管理職が使用" },
                   { n: "04", t: "改善", d: "フィードバックでその現場の最適な形に" },
                 ].map((s) => (
@@ -440,6 +440,11 @@ export default function HealthcarePage() {
               </div>
             ))}
           </div>
+          <Reveal className="mt-6">
+            <p className="text-sm leading-relaxed text-paper/60">
+              テスト版を見てから、本番に進むかどうかを決められます。テスト版だけでも依頼できます。
+            </p>
+          </Reveal>
         </div>
       </section>
 
