@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import NeutronLogo from "../components/NeutronLogo";
 import LangSwitch from "../components/LangSwitch";
 import Cosmos from "../components/Cosmos";
+import HeroSignature from "../components/HeroSignature";
 import { Reveal, usePhiReveal } from "../components/Reveal";
 
 const MAIL =
@@ -45,10 +46,9 @@ export default function GatePage() {
       <header className="relative overflow-hidden border-b border-gold/15">
         <Cosmos />
         <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <NeutronLogo size={240} tagline={false} />
-            <p className="mt-10 text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
+          <HeroSignature />
+          <Reveal delay={3.8} className="mt-10">
+            <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">
               医療の現場から、<br />使われるソフトをつくる。
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">

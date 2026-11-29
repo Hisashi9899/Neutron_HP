@@ -71,3 +71,46 @@ h1, h2, h3 {
 section[id] {
   scroll-margin-top: 4.5rem;
 }
+
+/* ヒーロー・シグネチャ：文字 → 軌道 → 万年筆 */
+.sig-word {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(.25,.7,.3,1);
+}
+.sig-word.on { clip-path: inset(0 0 0 0); }
+
+.sig-orbit {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.5s cubic-bezier(.3,.6,.3,1);
+}
+.sig-orbit.on { stroke-dashoffset: 0; }
+.sig-orbit.d1 { transition-delay: .16s; }
+
+.sig-node { opacity: 0; transition: opacity .7s ease .45s; }
+.sig-node.on { opacity: 1; }
+
+.sig-ink { clip-path: inset(0 100% 0 0); }
+.sig-ink.on { animation: inkWrite 2.3s cubic-bezier(.4,.05,.25,1) forwards; }
+@keyframes inkWrite {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.sig-pen { opacity: 0; }
+.sig-pen.on { animation: penMove 2.3s cubic-bezier(.4,.05,.25,1) forwards; }
+@keyframes penMove {
+  0% { left: 0; opacity: 0; }
+  6% { opacity: .95; }
+  92% { opacity: .95; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sig-word { clip-path: none; transition: none; }
+  .sig-orbit { stroke-dashoffset: 0; transition: none; }
+  .sig-node { opacity: 1; transition: none; }
+  .sig-ink { clip-path: none; }
+  .sig-ink.on { animation: none; }
+  .sig-pen { display: none; }
+}
