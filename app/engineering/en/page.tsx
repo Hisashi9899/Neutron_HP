@@ -12,7 +12,7 @@ const WORK = [
     name: "memeShift",
     tag: "Healthcare / shift scheduling",
     desc:
-      "Shift scheduling for clinics. When a roster cannot be completed, it explains which constraint is short, by how much, and what would change it. Next.js 14, Laravel, a standalone PHP scheduling engine, MySQL, Docker, CI. Record-scope MVP in two weeks.",
+      "Shift scheduling for clinics. When a roster cannot be completed, it explains which constraint is short, by how much, and what would change it. Next.js 14, Laravel, a standalone PHP scheduling engine, MySQL, Docker, CI. A working core in two weeks.",
     stack: ["Next.js", "Laravel", "PHP engine", "MySQL", "Docker", "CI"],
     href: "https://hisashi9899.github.io/memeShift-portfolio/",
     label: "Open the demo",
@@ -40,11 +40,11 @@ const WORK = [
 const SERVICES = [
   {
     no: "01",
-    title: "MVP build",
+    title: "Prototype build",
     lead: "Idea to something you can use.",
     body:
       "Scoping, design, implementation and deployment by one owner. A working core in two weeks, then weekly vertical slices.",
-    meta: ["Record scope: 2 weeks", "Standard: 4-6 weeks", "From USD 2,000"],
+    meta: ["Prototype: 2 weeks", "Standard: 4-6 weeks", "From USD 2,000"],
   },
   {
     no: "02",

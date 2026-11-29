@@ -4,7 +4,7 @@ import NeutronLogo from "../../../components/NeutronLogo";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
 import StructureDiagram from "../../../components/StructureDiagram";
 import RequirementDrift from "../../../components/RequirementDrift";
-import ComparisonTable from "../../../components/ComparisonTable";
+import StageComparison from "../../../components/StageComparison";
 
 const MAIL =
   "mailto:neutron.aoki@gmail.com?subject=%E5%8C%BB%E7%99%82SaaS%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87";
@@ -194,12 +194,14 @@ export default function HealthcarePage() {
             ))}
           </div>
 
-          <Reveal className="mt-10">
-            <ComparisonTable />
-            <p className="mt-3 text-[11px] leading-relaxed text-paper/45">
-              ※ 単価¥900k/人月・4〜5人月で試算した目安です。規模・要件・既存契約により変動します。
-              大規模な一括開発や24時間運用の即時立上げは、一人よりも体制を組む方が適切です。
+          <Reveal className="mt-12">
+            <h3 className="text-xl font-extrabold md:text-2xl">段階ごとの費用と期間</h3>
+            <p className="mt-2 text-sm leading-relaxed text-paper/60">
+              同じ医療DXでも、進め方で費用・期間・現場への定着は変わります。
             </p>
+          </Reveal>
+          <Reveal className="mt-6">
+            <StageComparison />
           </Reveal>
 
           <Reveal className="mt-12">
@@ -408,8 +410,8 @@ export default function HealthcarePage() {
                 <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
                 <h3 className="mt-1 text-lg font-extrabold">ai-eval-harness</h3>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper/65">
-                  医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ハーネス。
-                  版管理したケース、明示的な検査、CIゲート。
+                  医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ツール。
+                  版管理したテストケース、明示的な検査、基準を割ったら止まる自動チェック。
                 </p>
               </div>
               <span className="shrink-0 text-sm font-bold text-gold">リポジトリを見る →</span>
@@ -473,7 +475,7 @@ export default function HealthcarePage() {
             <span className="text-sm tracking-phi text-gold">DATA &amp; COMPLIANCE</span>
             <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">データの扱い</h2>
             <ul className="mt-6 space-y-3 text-sm leading-relaxed text-paper/70">
-              <li>・初期フェーズでは実患者データを扱わず、合成データで検証します。</li>
+              <li>・初期フェーズでは実患者データを扱わず、テスト用のデータ（合成データ）で検証します。</li>
               <li>・本番接続は先方の管理下で行い、最小権限と監査ログを前提にします。</li>
               <li>・NDAの締結、アクセス範囲の文書化、作業環境の分離を行います。</li>
               <li>・公開している実績には、実在の人物・施設・患者データを含みません。</li>

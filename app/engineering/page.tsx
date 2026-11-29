@@ -2,6 +2,7 @@
 
 import NeutronLogo from "../../components/NeutronLogo";
 import { Reveal, usePhiReveal } from "../../components/Reveal";
+import StageComparison from "../../components/StageComparison";
 
 const WORK = [
   {
@@ -26,7 +27,7 @@ const WORK = [
     name: "ai-eval-harness",
     tag: "AI評価 / 監査可能性",
     desc:
-      "LLMの振る舞いを測る評価ハーネス。版管理したケース、明示的な検査、既知の失敗をwaiverとして可視化、閾値を割ったら落ちるCIゲート。OWASP LLM Top 10との対応表つき。",
+      "AI（LLM）の振る舞いを測る評価ツール。版管理したテストケース、明示的な検査、既知の失敗の記録、基準を割ったら止まる自動チェック。OWASP LLM Top 10との対応表つき。",
     stack: ["Python", "CI", "OWASP LLM", "Testing"],
     href: "https://github.com/Hisashi9899/ai-eval-harness",
     label: "リポジトリを見る",
@@ -47,12 +48,12 @@ const SERVICES = [
     title: "本番化 + CI/CD",
     lead: "動くものを、運用できる形に。",
     body:
-      "IaC、パイプライン、監視、バックアップ、ロールバックまで整備。変更が怖くない状態にして引き継ぎます。",
+      "サーバー構成のコード化、自動テスト、監視、バックアップ、元に戻せる仕組みまで整備。変更が怖くない状態にして引き継ぎます。",
     meta: ["1〜3ヶ月", "目安 ¥1,000,000〜（税別）"],
   },
   {
     no: "03",
-    title: "フラクショナル",
+    title: "月単位の開発支援",
     lead: "必要な時間だけ、設計と実装に。",
     body:
       "週20〜30時間で、設計判断・コードレビュー・難所の実装を担当。1〜2案件を並行します。",
@@ -62,15 +63,15 @@ const SERVICES = [
 
 const PROCESS = [
   { no: "01", t: "現場訪問・ヒアリング", d: "業務フロー、例外、スタッフの声、経営の予算を確認します。" },
-  { no: "02", t: "2週間スコープ", d: "1枚の計画に落とします。成果物・前提・対象外を明記。" },
-  { no: "03", t: "週次デリバリー", d: "毎週、動くものを出します。現場で触ってもらいながら。" },
+  { no: "02", t: "2週間の計画", d: "1枚の計画に落とします。成果物・前提・対象外を明記。" },
+  { no: "03", t: "週次で納品", d: "毎週、動くものを出します。現場で触ってもらいながら。" },
   { no: "04", t: "導入・改善", d: "運用に乗せ、フィードバックで改善。文書とリポジトリで引き継ぎます。" },
 ];
 
 const FAQ = [
   {
     q: "契約形態は？",
-    a: "業務委託（準委任または請負）です。NDAの締結も可能です。",
+    a: "業務委託です。時間単位の契約と、成果物単位の契約のどちらも選べます。NDAの締結も可能です。",
   },
   {
     q: "稼働時間は？",
@@ -264,7 +265,22 @@ export default function EngineeringPage() {
         </div>
       </section>
 
-      <section className="border-b border-gold/15 bg-ink/40">
+      <section id="compare" className="border-b border-gold/15 bg-ink/40">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">COMPARISON</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">一般的な開発会社との比較</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/60">
+              同じ成果物でも、体制と進め方で費用・期間・現場への定着は変わります。
+            </p>
+          </Reveal>
+          <Reveal className="mt-8">
+            <StageComparison />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-b border-gold/15">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
           <Reveal>
             <span className="text-sm tracking-phi text-gold">PROCESS</span>
@@ -282,7 +298,7 @@ export default function EngineeringPage() {
         </div>
       </section>
 
-      <section id="area" className="border-b border-gold/15">
+      <section id="area" className="border-b border-gold/15 bg-ink/40">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
           <Reveal>
             <span className="text-sm tracking-phi text-gold">AREA &amp; TRAVEL</span>
