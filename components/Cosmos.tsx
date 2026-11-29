@@ -19,7 +19,7 @@ const CONF: Record<string, { stars: number; band: number; uniform: number; neb: 
   "3": { stars: 650, band: 0.17, uniform: 0.3, neb: 0.55, angle: -22 },
 };
 
-export default function Cosmos({ variant = 2 }: { variant?: 1 | 2 | 3 }) {
+export default function Cosmos({ variant = 2, core = true }: { variant?: 1 | 2 | 3; core?: boolean }) {
   const ref = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
@@ -130,31 +130,36 @@ export default function Cosmos({ variant = 2 }: { variant?: 1 | 2 | 3 }) {
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <svg ref={ref} className="absolute inset-0 h-full w-full" preserveAspectRatio="none" />
 
-      {/* 核の後光 */}
-      <div className="absolute left-[70%] top-[34%] h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(143,227,240,.12)_0%,rgba(53,208,224,.06)_34%,transparent_68%)] blur-md md:left-[76%] md:top-[46%] md:h-[320px] md:w-[320px] lg:left-[78%]" />
+      {/* 核の後光・軌道リング */}
+      {core && (
+        <>
+          <div className="absolute left-[70%] top-[34%] h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(143,227,240,.12)_0%,rgba(53,208,224,.06)_34%,transparent_68%)] blur-md md:left-[76%] md:top-[46%] md:h-[320px] md:w-[320px] lg:left-[78%]" />
 
-      {/* 軌道リング */}
-      <svg
-        className="absolute left-[70%] top-[34%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-40 mix-blend-screen md:left-[76%] md:top-[46%] md:h-[560px] md:w-[560px] md:opacity-50 lg:left-[78%] lg:opacity-75"
-        viewBox="0 0 800 800"
-        fill="none"
-      >
-        <ellipse cx="400" cy="400" rx="360" ry="148" stroke="#35D0E0" strokeOpacity=".30" />
-        <ellipse cx="400" cy="400" rx="360" ry="148" stroke="#35D0E0" strokeOpacity=".18" transform="rotate(58 400 400)" />
-        <ellipse cx="400" cy="400" rx="360" ry="148" stroke="#8FE3F0" strokeOpacity=".12" transform="rotate(-58 400 400)" />
-        <circle cx="760" cy="400" r="2.4" fill="#EAF9FF" fillOpacity=".9" />
-      </svg>
+          <svg
+            className="absolute left-[70%] top-[34%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-40 mix-blend-screen md:left-[76%] md:top-[46%] md:h-[560px] md:w-[560px] md:opacity-50 lg:left-[78%] lg:opacity-75"
+            viewBox="0 0 800 800"
+            fill="none"
+          >
+            <ellipse cx="400" cy="400" rx="360" ry="148" stroke="#35D0E0" strokeOpacity=".30" />
+            <ellipse cx="400" cy="400" rx="360" ry="148" stroke="#35D0E0" strokeOpacity=".18" transform="rotate(58 400 400)" />
+            <ellipse cx="400" cy="400" rx="360" ry="148" stroke="#8FE3F0" strokeOpacity=".12" transform="rotate(-58 400 400)" />
+            <circle cx="760" cy="400" r="2.4" fill="#EAF9FF" fillOpacity=".9" />
+          </svg>
+        </>
+      )}
 
       {/* 文章の可読性を守る覆い */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,20,.45)_0%,rgba(7,11,20,.86)_52%,#070B14_100%)] md:bg-[linear-gradient(90deg,#070B14_0%,rgba(7,11,20,.94)_28%,rgba(7,11,20,.66)_48%,rgba(7,11,20,.22)_72%,transparent_92%)]" />
 
       {/* 中性子星の核（ヘッダーと同じ o グリフ） */}
-      <svg
-        className="absolute left-[78%] top-[46%] hidden h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_16px_rgba(53,208,224,.55)] lg:block"
-        viewBox="-60 -60 120 120"
-      >
-        <NeutronGlyph id="hero-core" />
-      </svg>
+      {core && (
+        <svg
+          className="absolute left-[78%] top-[46%] hidden h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_16px_rgba(53,208,224,.55)] lg:block"
+          viewBox="-60 -60 120 120"
+        >
+          <NeutronGlyph id="hero-core" />
+        </svg>
+      )}
     </div>
   );
 }

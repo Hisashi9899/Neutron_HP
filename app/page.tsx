@@ -11,7 +11,7 @@ const ITEMS = [
   { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
 ];
 
-const RADIUS = "280px";
+const RADIUS = "300px";
 
 export default function GatePage() {
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export default function GatePage() {
 
   return (
     <main className="relative min-h-[100svh] overflow-hidden bg-deep text-paper">
-      <Cosmos />
+      <Cosmos core={false} />
       <h1 className="sr-only">Neutron — 医療・介護の伴走型オーダーメイド開発</h1>
 
       <div className="absolute right-5 top-4 z-30">

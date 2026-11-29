@@ -25,7 +25,7 @@ export default function HeroSignature() {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative w-[300px] md:w-[420px]">
+      <div className="relative w-[320px] md:w-[470px]">
         <svg
           viewBox="0 0 360 110"
           className="absolute inset-0 h-full w-full"
