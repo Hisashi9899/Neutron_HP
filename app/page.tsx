@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import NeutronLogo from "../components/NeutronLogo";
+import LangSwitch from "../components/LangSwitch";
 import { Reveal, usePhiReveal } from "../components/Reveal";
 
 const MAIL =
@@ -28,9 +29,14 @@ export default function GatePage() {
             <a className="transition hover:text-gold" href="#company">会社概要</a>
             <a className="transition hover:text-gold" href="#contact">お問い合わせ</a>
           </div>
-          <a href={MAIL} className="btn-gold cta-shine rounded-md px-5 py-2 text-sm font-bold">
-            開発の相談
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="max-[359px]:hidden">
+              <LangSwitch current="ja" ja="/" en="/engineering/en" />
+            </div>
+            <a href={MAIL} className="btn-gold cta-shine rounded-md px-4 py-2 text-sm font-bold md:px-5">
+              開発の相談
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -84,7 +90,7 @@ export default function GatePage() {
               { no: "03", t: "経営と合わせる", d: "予算・管理体制・監査に無理のない形に落とします。" },
               { no: "04", t: "導入後も直す", d: "使ってみての反応で、その現場の最適解に寄せます。" },
             ].map((v, i) => (
-              <Reveal key={v.no} kind={i % 2 ? "right" : "left"}>
+              <Reveal key={v.no} kind="fade" delay={i * 0.1}>
                 <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-6">
                   <span className="text-xs tracking-phi text-gold">{v.no}</span>
                   <p className="mt-2 font-bold">{v.t}</p>

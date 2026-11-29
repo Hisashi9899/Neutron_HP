@@ -1,6 +1,7 @@
 "use client";
 
 import NeutronLogo from "../../components/NeutronLogo";
+import LangSwitch from "../../components/LangSwitch";
 import { Reveal, usePhiReveal } from "../../components/Reveal";
 import StageComparison from "../../components/StageComparison";
 
@@ -108,13 +109,17 @@ export default function EngineeringPage() {
           <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
             <a className="text-gold" href="/engineering">開発受託</a>
             <a className="transition hover:text-gold" href="/engineering/healthcare">医療</a>
-            <a className="transition hover:text-gold" href="/engineering/en">EN</a>
             <a className="transition hover:text-gold" href="#work">実績</a>
             <a className="transition hover:text-gold" href="#contact">お問い合わせ</a>
           </div>
-          <a href="mailto:neutron.aoki@gmail.com?subject=%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" className="btn-gold cta-shine rounded-md px-5 py-2 text-sm font-bold">
-            相談する
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="max-[359px]:hidden">
+              <LangSwitch current="ja" ja="/engineering" en="/engineering/en" />
+            </div>
+            <a href="mailto:neutron.aoki@gmail.com?subject=%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" className="btn-gold cta-shine rounded-md px-4 py-2 text-sm font-bold md:px-5">
+              相談する
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -153,7 +158,7 @@ export default function EngineeringPage() {
             { t: "一人で作る", d: "設計から運用まで同じ人が持つ。分業の隙間で落ちる工程がない。" },
             { t: "導入後も直す", d: "使ってみての反応で改善する。納品して終わりにしません。" },
           ].map((v, i) => (
-            <Reveal key={v.t} kind={i === 1 ? "gravity" : i === 0 ? "left" : "right"}>
+            <Reveal key={v.t} kind="fade" delay={i * 0.12}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
                 <p className="text-sm font-bold text-gold">{v.t}</p>
                 <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>
@@ -210,7 +215,7 @@ export default function EngineeringPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {WORK.map((w, i) => (
-              <Reveal key={w.name} kind={i === 1 ? "gravity" : i === 0 ? "left" : "right"}>
+              <Reveal key={w.name} kind="fade" delay={i * 0.12}>
                 <a
                   href={w.href}
                   target="_blank"
@@ -249,7 +254,7 @@ export default function EngineeringPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.no} kind={i === 1 ? "gravity" : i === 0 ? "left" : "right"}>
+              <Reveal key={s.no} kind="fade" delay={i * 0.12}>
                 <div className="flex h-full flex-col rounded-2xl border border-gold/25 bg-gradient-to-b from-deep2 to-ink p-7">
                   <span className="text-xs tracking-phi text-gold">{s.no}</span>
                   <h3 className="mt-2 text-xl font-extrabold">{s.title}</h3>

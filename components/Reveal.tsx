@@ -12,6 +12,7 @@ export function usePhiReveal() {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         const kind = el.dataset.reveal || "fade";
+        const delay = parseFloat(el.dataset.delay || "0") || 0;
         const from = narrow
           ? { y: 24, opacity: 0 }
           : kind === "left" ? { x: -60, opacity: 0 } :
@@ -20,7 +21,7 @@ export function usePhiReveal() {
             { y: 40, opacity: 0 };
         gsap.fromTo(el, from, {
           x: 0, y: 0, scale: 1, opacity: 1,
-          duration: PHI, ease: "power3.out",
+          duration: PHI, ease: "power3.out", delay,
           scrollTrigger: { trigger: el, start: "top 85%" },
         });
       });
@@ -38,8 +39,8 @@ export function usePhiReveal() {
 }
 
 export function Reveal({
-  kind = "fade", className = "", children, id,
-}: { kind?: "fade" | "left" | "right" | "gravity"; className?: string; children: React.ReactNode; id?: string }) {
+  kind = "fade", className = "", children, id, delay = 0,
+}: { kind?: "fade" | "left" | "right" | "gravity"; className?: string; children: React.ReactNode; id?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  return <div id={id} ref={ref} data-reveal={kind} className={className}>{children}</div>;
+  return <div id={id} ref={ref} data-reveal={kind} data-delay={delay} className={className}>{children}</div>;
 }

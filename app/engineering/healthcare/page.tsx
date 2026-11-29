@@ -1,6 +1,7 @@
 "use client";
 
 import NeutronLogo from "../../../components/NeutronLogo";
+import LangSwitch from "../../../components/LangSwitch";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
 import StructureDiagram from "../../../components/StructureDiagram";
 import RequirementDrift from "../../../components/RequirementDrift";
@@ -75,12 +76,16 @@ export default function HealthcarePage() {
           <div className="hidden items-center gap-6 text-sm text-paper/70 md:flex">
             <a className="transition hover:text-gold" href="/engineering">開発受託</a>
             <a className="text-gold" href="/engineering/healthcare">医療</a>
-            <a className="transition hover:text-gold" href="/engineering/en">EN</a>
             <a className="transition hover:text-gold" href="#contact">相談</a>
           </div>
-          <a href={MAIL} className="btn-gold cta-shine rounded-md px-5 py-2 text-sm font-bold">
-            相談する
-          </a>
+          <div className="flex items-center gap-3">
+            <div className="max-[359px]:hidden">
+              <LangSwitch current="ja" ja="/engineering/healthcare" en="/engineering/en" />
+            </div>
+            <a href={MAIL} className="btn-gold cta-shine rounded-md px-4 py-2 text-sm font-bold md:px-5">
+              相談する
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -120,7 +125,7 @@ export default function HealthcarePage() {
             { t: "制約を前提にする", d: "夜勤、明け、連続勤務、資格、人員配置。制約を後から足すのではなく、最初からモデルに入れます。" },
             { t: "説明できる形で残す", d: "なぜその結果になったかを、画面とログの両方で説明できるようにします。" },
           ].map((v, i) => (
-            <Reveal key={v.t} kind={i === 1 ? "gravity" : i === 0 ? "left" : "right"}>
+            <Reveal key={v.t} kind="fade" delay={i * 0.12}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
                 <p className="text-sm font-bold text-gold">{v.t}</p>
                 <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>
