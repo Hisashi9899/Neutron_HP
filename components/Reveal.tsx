@@ -8,14 +8,16 @@ const PHI = 1.618;
 
 export function usePhiReveal() {
   useEffect(() => {
+    const narrow = window.matchMedia("(max-width: 767px)").matches;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         const kind = el.dataset.reveal || "fade";
-        const from =
-          kind === "left" ? { x: -60, opacity: 0 } :
-          kind === "right" ? { x: 60, opacity: 0 } :
-          kind === "gravity" ? { scale: 0.92, opacity: 0, y: 30 } :
-          { y: 40, opacity: 0 };
+        const from = narrow
+          ? { y: 24, opacity: 0 }
+          : kind === "left" ? { x: -60, opacity: 0 } :
+            kind === "right" ? { x: 60, opacity: 0 } :
+            kind === "gravity" ? { scale: 0.92, opacity: 0, y: 30 } :
+            { y: 40, opacity: 0 };
         gsap.fromTo(el, from, {
           x: 0, y: 0, scale: 1, opacity: 1,
           duration: PHI, ease: "power3.out",
