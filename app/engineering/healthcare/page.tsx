@@ -125,7 +125,7 @@ export default function HealthcarePage() {
             { t: "制約を前提にする", d: "夜勤、明け、連続勤務、資格、人員配置。制約を後から足すのではなく、最初からモデルに入れます。" },
             { t: "説明できる形で残す", d: "なぜその結果になったかを、画面とログの両方で説明できるようにします。" },
           ].map((v, i) => (
-            <Reveal key={v.t} kind="fade" delay={i * 0.12}>
+            <Reveal key={v.t} kind="fade" delay={i * 0.18}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
                 <p className="text-sm font-bold text-gold">{v.t}</p>
                 <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>

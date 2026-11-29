@@ -90,7 +90,7 @@ export default function GatePage() {
               { no: "03", t: "経営と合わせる", d: "予算・管理体制・監査に無理のない形に落とします。" },
               { no: "04", t: "導入後も直す", d: "使ってみての反応で、その現場の最適解に寄せます。" },
             ].map((v, i) => (
-              <Reveal key={v.no} kind="fade" delay={i * 0.1}>
+              <Reveal key={v.no} kind="fade" delay={i * 0.15}>
                 <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-6">
                   <span className="text-xs tracking-phi text-gold">{v.no}</span>
                   <p className="mt-2 font-bold">{v.t}</p>

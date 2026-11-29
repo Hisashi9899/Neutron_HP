@@ -158,7 +158,7 @@ export default function EngineeringPage() {
             { t: "一人で作る", d: "設計から運用まで同じ人が持つ。分業の隙間で落ちる工程がない。" },
             { t: "導入後も直す", d: "使ってみての反応で改善する。納品して終わりにしません。" },
           ].map((v, i) => (
-            <Reveal key={v.t} kind="fade" delay={i * 0.12}>
+            <Reveal key={v.t} kind="fade" delay={i * 0.18}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
                 <p className="text-sm font-bold text-gold">{v.t}</p>
                 <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>
@@ -215,7 +215,7 @@ export default function EngineeringPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {WORK.map((w, i) => (
-              <Reveal key={w.name} kind="fade" delay={i * 0.12}>
+              <Reveal key={w.name} kind="fade" delay={i * 0.18}>
                 <a
                   href={w.href}
                   target="_blank"
@@ -254,7 +254,7 @@ export default function EngineeringPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.no} kind="fade" delay={i * 0.12}>
+              <Reveal key={s.no} kind="fade" delay={i * 0.18}>
                 <div className="flex h-full flex-col rounded-2xl border border-gold/25 bg-gradient-to-b from-deep2 to-ink p-7">
                   <span className="text-xs tracking-phi text-gold">{s.no}</span>
                   <h3 className="mt-2 text-xl font-extrabold">{s.title}</h3>

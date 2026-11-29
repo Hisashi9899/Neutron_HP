@@ -146,7 +146,7 @@ export default function EngineeringEnPage() {
             { t: "Two-week slices", d: "A working slice every week. Decisions are written down, not remembered." },
             { t: "Explainable systems", d: "Failure has a reason and a route. Audit trails and gates are part of the design." },
           ].map((v, i) => (
-            <Reveal key={v.t} kind="fade" delay={i * 0.12}>
+            <Reveal key={v.t} kind="fade" delay={i * 0.18}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
                 <p className="text-sm font-bold text-gold">{v.t}</p>
                 <p className="mt-3 text-sm leading-relaxed text-paper/65">{v.d}</p>
@@ -220,7 +220,7 @@ export default function EngineeringEnPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {WORK.map((w, i) => (
-              <Reveal key={w.name} kind="fade" delay={i * 0.12}>
+              <Reveal key={w.name} kind="fade" delay={i * 0.18}>
                 <a
                   href={w.href}
                   target="_blank"
@@ -254,7 +254,7 @@ export default function EngineeringEnPage() {
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {SERVICES.map((s, i) => (
-              <Reveal key={s.no} kind="fade" delay={i * 0.12}>
+              <Reveal key={s.no} kind="fade" delay={i * 0.18}>
                 <div className="flex h-full flex-col rounded-2xl border border-gold/25 bg-gradient-to-b from-deep2 to-ink p-7">
                   <span className="text-xs tracking-phi text-gold">{s.no}</span>
                   <h3 className="mt-2 text-xl font-extrabold">{s.title}</h3>
