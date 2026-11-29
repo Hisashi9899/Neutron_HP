@@ -8,7 +8,7 @@ const WORK = [
     name: "memeShift",
     tag: "医療・介護 / シフト作成",
     desc:
-      "クリニック向けのシフト作成アプリ。制約で組めないとき、どこが何名足りないかを説明し、修復ルートを提示します。Next.js 14・Laravel・独立したPHPスケジューラ・MySQL・Docker・CI。記録級のMVPを2週間で納品。",
+      "医療・介護の勤務表自動作成アプリ。看護師長のシフト作成の負担から着想し、某住宅型有料老人ホームの管理職の方に現場で使っていただきながら改善しました。制約で組めないときは、どこが何名足りないかを説明し、修復ルートを提示します。Next.js 14・Laravel・PHPスケジューラ・MySQL・Docker・CI。",
     stack: ["Next.js", "Laravel", "PHP engine", "MySQL", "Docker", "CI"],
     href: "https://hisashi9899.github.io/memeShift-portfolio/",
     label: "デモを見る",
@@ -36,11 +36,11 @@ const WORK = [
 const SERVICES = [
   {
     no: "01",
-    title: "MVP開発",
-    lead: "アイデアを、触れる形に。",
+    title: "伴走型オーダーメイド開発",
+    lead: "現場から、使われる形まで。",
     body:
-      "企画・設計・実装・デプロイまで一人で担当。2週間で中核機能を動かし、以降は週次で縦に切って出します。",
-    meta: ["記録級 2週間", "標準 4〜6週間", "目安 ¥300,000〜（税別）"],
+      "現場視察・ヒアリングから、設計・実装・導入まで一人で担当。2週間で中核機能を動かし、現場で触ってもらいながら週次で仕上げます。",
+    meta: ["小規模 2週間", "標準 4〜6週間", "目安 ¥300,000〜（税別）", "交通費・宿泊費は別途"],
   },
   {
     no: "02",
@@ -61,10 +61,10 @@ const SERVICES = [
 ];
 
 const PROCESS = [
-  { no: "01", t: "相談", d: "課題と制約を伺います。オンラインまたはメールで。" },
+  { no: "01", t: "現場訪問・ヒアリング", d: "業務フロー、例外、スタッフの声、経営の予算を確認します。" },
   { no: "02", t: "2週間スコープ", d: "1枚の計画に落とします。成果物・前提・対象外を明記。" },
-  { no: "03", t: "週次デリバリー", d: "毎週、動くものを出します。判断は文章で残します。" },
-  { no: "04", t: "引き継ぎ", d: "リポジトリ・手順・設計判断を文書化して渡します。" },
+  { no: "03", t: "週次デリバリー", d: "毎週、動くものを出します。現場で触ってもらいながら。" },
+  { no: "04", t: "導入・改善", d: "運用に乗せ、フィードバックで改善。文書とリポジトリで引き継ぎます。" },
 ];
 
 const FAQ = [
@@ -77,8 +77,12 @@ const FAQ = [
     a: "週20〜30時間を基本に、1〜2案件を並行します。長期の継続を前提としています。",
   },
   {
-    q: "どこから作業しますか？",
-    a: "東京（JST）から、リモートで行います。必要に応じてオンラインで定例を持ちます。",
+    q: "遠方でも依頼できますか？",
+    a: "はい。全国からご依頼を募集しています。東京を拠点に、首都圏は優先して訪問します。遠方はオンラインを併用しながら進めます。",
+  },
+  {
+    q: "出張費はかかりますか？",
+    a: "交通費・宿泊費は依頼企業様のご負担です。実費を事前にお見積りし、開発費とは分けてご提示します。",
   },
   {
     q: "英語は？",
@@ -86,7 +90,7 @@ const FAQ = [
   },
   {
     q: "医療・規制領域の経験は？",
-    a: "看護師として10年勤務した後、ソフトウェアに移りました。制約・例外・監査証跡が重要な領域を得意としています。",
+    a: "看護師として10年勤務した後、ソフトウェアに移りました。勤務表アプリ memeShift は、某住宅型有料老人ホームの現場で使われながら改善してきたものです。制約・例外・監査証跡が重要な領域を得意としています。",
   },
 ];
 
@@ -119,12 +123,12 @@ export default function EngineeringPage() {
           <Reveal>
             <span className="text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
-              企画から運用まで、<br className="hidden md:block" />一人で。
+              現場に入り、<br className="hidden md:block" />使われる形まで。
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
-              フルスペクトラムエンジニアが、プロダクトをゼロから形にします。
-              設計・実装・インフラ・CI/CD・運用まで、分業の隙間を作らずに。
-              医療・ヘルスケア、金融・取引、AI評価など、規制と例外の多い領域が得意です。
+              伴走型・完全オーダーメイドのソフトウェア開発です。医療・介護の現場に伺い、
+              業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの形に作ります。
+              看護師10年、一人のフルスペクトラムエンジニアが設計から運用まで担当します。
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="mailto:neutron.aoki@gmail.com?subject=%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
@@ -133,7 +137,7 @@ export default function EngineeringPage() {
               <a href="#work" className="btn-ghost rounded-md px-8 py-3">実績を見る</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
-              {["医療・ヘルスケア", "金融・取引", "AI評価", "規制・監査"].map((t) => (
+              {["伴走型", "完全オーダーメイド", "医療・介護", "全国対応"].map((t) => (
                 <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
               ))}
             </div>
@@ -144,9 +148,9 @@ export default function EngineeringPage() {
       <section className="border-b border-gold/15">
         <div className="mx-auto grid max-w-phi gap-4 px-5 py-14 md:grid-cols-3 md:py-20">
           {[
-            { t: "一人で完結", d: "設計から運用まで同じ人が持つ。分業の隙間で落ちる工程がない。" },
-            { t: "2週間で触れる形", d: "説明より先に、動くものを出します。判断は週次で残します。" },
-            { t: "説明できる設計", d: "失敗した理由まで残す。監査・引き継ぎに耐える形にします。" },
+            { t: "現場から始める", d: "業務フロー、例外、紙の併用。実際の現場を見て、使う人に聞いてから設計します。" },
+            { t: "一人で作る", d: "設計から運用まで同じ人が持つ。分業の隙間で落ちる工程がない。" },
+            { t: "導入後も直す", d: "使ってみての反応で改善する。納品して終わりにしません。" },
           ].map((v, i) => (
             <Reveal key={v.t} kind={i === 1 ? "gravity" : i === 0 ? "left" : "right"}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
@@ -158,13 +162,49 @@ export default function EngineeringPage() {
         </div>
       </section>
 
+      <section id="approach" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">APPROACH</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">伴走型・完全オーダーメイドとは</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              既製のパッケージを現場に合わせるのではなく、現場そのものを見て、その現場のためだけに作ります。
+              だから、導入されたのに使われない、で終わりません。
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {[
+              { no: "01", t: "現場に伺う", d: "業務フロー、動線、紙の併用、夜勤や急な欠勤などの例外まで、実際の現場で確認します。" },
+              { no: "02", t: "使う人と経営の両方に聞く", d: "スタッフの言葉をそのまま要件にし、経営の予算・管理体制・監査と矛盾しない形に落とします。" },
+              { no: "03", t: "完全オーダーメイドで作る", d: "画面も、制約の持ち方も、運用の順序も、その現場に合わせて設計します。" },
+              { no: "04", t: "導入後も一緒に直す", d: "実際に使ってもらい、フィードバックで改善します。使われる形になるまで伴走します。" },
+            ].map((s) => (
+              <div key={s.no} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                <span className="text-xs tracking-phi text-gold">{s.no}</span>
+                <p className="mt-2 font-bold">{s.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-paper/60">{s.d}</p>
+              </div>
+            ))}
+          </div>
+          <Reveal className="mt-8">
+            <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-6">
+              <p className="text-sm font-bold text-gold">世界でも他にない開発スタイル</p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/70">
+                看護師として10年、現場の制約と感情を知る人間が、フルスペクトラムで設計から運用まで一人で担う。
+                この組み合わせが、医療DXを「使われる形」にできる理由です。
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       <section id="work" className="border-b border-gold/15 bg-ink/40">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
           <Reveal>
             <span className="text-sm tracking-phi text-gold">WORK</span>
             <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">実績</h2>
             <p className="mt-3 max-w-2xl text-sm text-paper/60">
-              いずれも公開デモとソースがあります。合成データのみで、実在の人物・施設・口座は含みません。
+              公開デモはいずれも合成データで、実在の人物・施設・口座は含みません。
             </p>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
@@ -242,6 +282,38 @@ export default function EngineeringPage() {
         </div>
       </section>
 
+      <section id="area" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">AREA &amp; TRAVEL</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">全国の現場に伺います</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              東京を拠点に、首都圏は優先して訪問します。ただし、ご依頼は全国から募集しています。
+              場所に関係なく、アナログな業務で疲弊している現場を支えたいからです。
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { t: "拠点", d: "東京（JST）" },
+              { t: "訪問", d: "全国。首都圏は優先的に伺います。" },
+              { t: "出張費", d: "交通費・宿泊費は依頼企業様のご負担。実費を事前にお見積りします。" },
+            ].map((v) => (
+              <div key={v.t} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                <p className="text-sm font-bold text-gold">{v.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-paper/65">{v.d}</p>
+              </div>
+            ))}
+          </div>
+          <Reveal className="mt-6">
+            <p className="text-sm leading-relaxed text-paper/55">
+              出張費を分けてご負担いただくのは、案件ごとに条件を公平にするためです。
+              開発費に予め含めると、遠方の案件だけが不利になったり、近隣の案件に過剰に乗ったりするため、
+              実費としてお見積りします。
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="border-b border-gold/15">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
           <Reveal>
@@ -283,7 +355,7 @@ export default function EngineeringPage() {
               </a>
             </div>
             <p className="mt-5 text-[11px] text-paper/45">
-              屋号 Neutron ／ 東京（JST）／ 業務委託 ／ NDA可
+              屋号 Neutron ／ 東京拠点・全国対応 ／ 業務委託 ／ NDA可
             </p>
           </Reveal>
         </div>

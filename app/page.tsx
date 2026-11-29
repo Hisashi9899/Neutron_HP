@@ -1,17 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import NeutronLogo from "../components/NeutronLogo";
-import PresaleButton from "../components/PresaleButton";
 import { Reveal, usePhiReveal } from "../components/Reveal";
-import { PRODUCTS } from "../lib/flow";
 
-const MENU = [
-  { no: "01", title: "プロダクト", desc: "会社Neutronが販売する製品。24時間働くトレードの頭脳。", href: "/crypto-engine", cta: "cryptoEngineを見る →", hot: true },
-  { no: "02", title: "開発受託", desc: "企画・設計・実装・インフラ・CI/CDまで、一人で完結するソフトウェア開発。", href: "/engineering", cta: "開発の相談をする →", hot: false },
-  { no: "03", title: "会社概要", desc: "中性子星の密度・真理・美を美学とする会社。", href: "#company", cta: "会社を知る →", hot: false },
-  { no: "04", title: "技術と美学", desc: "フルスペクトラムの技術力・純度100%の構造・真理へのこだわり。", href: "#philosophy", cta: "美学を読む →", hot: false },
-  { no: "05", title: "お問い合わせ", desc: "取材・提携はこちらから。", href: "#contact", cta: "連絡する →", hot: false },
-];
+const MAIL =
+  "mailto:neutron.aoki@gmail.com?subject=%E9%96%8B%E7%99%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87";
 
 export default function GatePage() {
   usePhiReveal();
@@ -29,81 +22,173 @@ export default function GatePage() {
         <div className="mx-auto flex max-w-phi items-center justify-between px-5 py-3">
           <a href="/" aria-label="Neutron トップ"><NeutronLogo size={150} tagline={false} /></a>
           <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
-            <a className="transition hover:text-gold" href="/engineering">開発受託</a>
-            <a className="transition hover:text-gold" href="#menu">メニュー</a>
-            <a className="transition hover:text-gold" href="#products">プロダクト</a>
+            <a className="text-gold" href="/engineering">開発受託</a>
+            <a className="transition hover:text-gold" href="#approach">進め方</a>
+            <a className="transition hover:text-gold" href="#memeshift">実績</a>
             <a className="transition hover:text-gold" href="#company">会社概要</a>
             <a className="transition hover:text-gold" href="#contact">お問い合わせ</a>
           </div>
-          <PresaleButton />
+          <a href={MAIL} className="btn-gold cta-shine rounded-md px-5 py-2 text-sm font-bold">
+            開発の相談
+          </a>
         </div>
       </nav>
 
-      {/* HERO: ロゴだけの一枚目 */}
-      <header className="relative flex min-h-[92vh] items-center justify-center overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(800px_420px_at_50%_36%,rgba(201,168,106,.08),transparent_65%)]" />
-        <div className="relative px-5 py-20 text-center">
+      {/* HERO */}
+      <header className="relative overflow-hidden border-b border-gold/15">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_50%_0%,rgba(201,168,106,.10),transparent_65%)]" />
+        <div className="relative mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <div className="flex justify-center"><NeutronLogo size={380} /></div>
-            <p className="mx-auto mt-6 max-w-xl text-sm tracking-[0.3em] text-paper/60 md:text-base">
-              中性子星の密度・真理・美を、プロダクトに。
+            <NeutronLogo size={240} tagline={false} />
+            <p className="mt-10 text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</p>
+            <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
+              医療の現場から、<br />使われるソフトをつくる。
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
+              看護師として10年。いまは一人のフルスペクトラムエンジニアとして、医療・介護の現場に伺い、
+              業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの
+              ソフトウェアを作ります。伴走型・完全オーダーメイドです。
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <a href="/crypto-engine" className="btn-gold cta-shine rounded-md px-9 py-3 font-bold">プロダクトを見る</a>
-              <a href="/engineering" className="btn-ghost rounded-md px-9 py-3">開発の相談</a>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <a href={MAIL} className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
+                開発の相談をする
+              </a>
+              <a href="#memeshift" className="btn-ghost rounded-md px-8 py-3">実績を見る</a>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
+              {["伴走型", "完全オーダーメイド", "医療・介護", "全国対応"].map((t) => (
+                <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
+              ))}
             </div>
           </Reveal>
-          <p className="mt-14 animate-bounce text-[11px] tracking-phi text-paper/40">SCROLL</p>
         </div>
       </header>
 
-      {/* MENU */}
-      <section id="menu" className="border-t border-gold/15">
+      {/* APPROACH */}
+      <section id="approach" className="border-t border-gold/15">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
           <Reveal>
-            <span className="mb-2 block text-sm tracking-phi text-gold">MENU</span>
-            <h2 className="text-2xl font-extrabold md:text-3xl">どこへ向かいますか</h2>
+            <span className="mb-2 block text-sm tracking-phi text-gold">APPROACH</span>
+            <h2 className="text-2xl font-extrabold md:text-3xl">
+              現場に入り、一緒に決めて、<br />使われる形まで。
+            </h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/65">
+              完成したものを見せるのではなく、現場から始めます。業務フロー、紙の併用、例外、
+              スタッフの言葉、経営の予算と管理。すべてを聞いたうえで、その現場のためだけの形に作ります。
+            </p>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {MENU.map((m, i) => (
-              <Reveal key={m.no} kind={i % 2 ? "right" : "left"}>
-                <a href={m.href}
-                  className={`cta-shine group block rounded-2xl border p-7 transition duration-300 hover:-translate-y-1.5 md:p-9 ${m.hot ? "border-gold bg-gradient-to-b from-deep2 to-ink shadow-[0_0_60px_rgba(201,168,106,.15)]" : "border-gold/20 bg-card/60 hover:border-gold/60"}`}>
-                  <span className="text-xs tracking-phi text-gold">{m.no}</span>
-                  <h3 className="mt-2 text-xl font-extrabold md:text-2xl">{m.title}</h3>
-                  <p className="mt-2 text-sm text-paper/60">{m.desc}</p>
-                  <span className="mt-5 inline-block text-sm font-bold text-gold transition group-hover:translate-x-1">{m.cta}</span>
-                </a>
+          <div className="mt-8 grid gap-4 md:grid-cols-4">
+            {[
+              { no: "01", t: "現場に伺う", d: "動線・紙・例外・夜勤まで、実際の業務を見せてもらいます。" },
+              { no: "02", t: "スタッフと話す", d: "使う人の言葉を、そのまま要件にします。" },
+              { no: "03", t: "経営と合わせる", d: "予算・管理体制・監査に無理のない形に落とします。" },
+              { no: "04", t: "導入後も直す", d: "使ってみての反応で、その現場の最適解に寄せます。" },
+            ].map((v, i) => (
+              <Reveal key={v.no} kind={i % 2 ? "right" : "left"}>
+                <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-6">
+                  <span className="text-xs tracking-phi text-gold">{v.no}</span>
+                  <p className="mt-2 font-bold">{v.t}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/60">{v.d}</p>
+                </div>
               </Reveal>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="/engineering" className="btn-ghost rounded-md px-7 py-3 text-sm">
+              開発受託の全体像 →
+            </a>
+            <a href="/engineering/healthcare" className="btn-ghost rounded-md px-7 py-3 text-sm">
+              医療・ヘルスケアの開発 →
+            </a>
           </div>
         </div>
       </section>
 
-      {/* PRODUCTS */}
-      <section id="products" className="border-t border-gold/15 bg-ink/40">
+      {/* CASE */}
+      <section id="memeshift" className="border-t border-gold/15 bg-ink/40">
         <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
           <Reveal>
-            <span className="mb-2 block text-sm tracking-phi text-gold">PRODUCTS — 01</span>
-            <h2 className="text-2xl font-extrabold md:text-3xl">
-              {PRODUCTS.cryptoengine.salesSuspended ? "プロダクト" : "販売中のプロダクト"}
-            </h2>
+            <span className="mb-2 block text-sm tracking-phi text-gold">CASE — memeShift</span>
+            <h2 className="text-2xl font-extrabold md:text-3xl">原点は、看護師長の苦悩だった。</h2>
           </Reveal>
-          <Reveal kind="gravity" className="mt-8">
-            <a href="/crypto-engine" className="float-card block rounded-2xl border border-gold/40 bg-gradient-to-br from-deep2 via-ink to-navy-900 p-8 md:p-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className={`rounded-full border px-4 py-1 text-[11px] font-bold tracking-widest ${PRODUCTS.cryptoengine.salesSuspended ? "border-amber-400/40 bg-amber-400/10 text-amber-200" : "border-accent/50 bg-accent/10 text-accent-soft"}`}>
-                  {PRODUCTS.cryptoengine.salesSuspended ? "● 販売中止中" : "● 先行予約受付中"}
-                </span>
-                <span className="text-[11px] tracking-phi text-paper/50">国産・完全自動可変式</span>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            <Reveal kind="left">
+              <div className="space-y-4 text-sm leading-relaxed text-paper/70">
+                <p>
+                  看護師として働いていた頃、毎日のようにシフト作成に悩む看護師長を間近で見ていました。
+                  制約が重なり、組み替えが終わらない。それが当たり前になっていました。
+                </p>
+                <p>
+                  その経験が、勤務表の自動作成アプリ「memeShift」の出発点です。
+                  制約で組めないときは、どこが何名足りないかを説明し、修復ルートを提示します。
+                </p>
+                <p>
+                  開発後は、某住宅型有料老人ホームの管理職の方に実際の現場で使っていただき、
+                  フィードバックを受けて修正を重ね、その現場で最も使いやすい形に仕上げました。
+                </p>
               </div>
-              <h3 className="mt-4 text-3xl font-extrabold md:text-4xl">cryptoEngine</h3>
-              <p className="mt-3 max-w-2xl text-sm text-paper/70 md:text-base">
-                あなたの代わりに24時間365日、稼働し続ける“トレードの頭脳”。
-                市場に合わせてギアや銘柄を完全自動で切り替え、最適解を出し続けます。代表が実資金で検証して創り上げました。くわしくは専用ページへ。
-              </p>
-              <span className="btn-gold cta-shine mt-7 inline-block rounded-md px-8 py-3 font-bold">cryptoEngineのページへ →</span>
-            </a>
+            </Reveal>
+            <Reveal kind="right">
+              <div className="rounded-2xl border border-gold/25 bg-gradient-to-b from-deep2 to-ink p-6">
+                <p className="text-xs tracking-phi text-gold">現場での流れ</p>
+                <ol className="mt-5 space-y-4">
+                  {[
+                    { n: "01", t: "現場の課題", d: "看護師長のシフト作成の負担" },
+                    { n: "02", t: "試作と対話", d: "制約の説明と修復ルートを実装" },
+                    { n: "03", t: "現場で運用", d: "管理職の方が実際に使用" },
+                    { n: "04", t: "改善", d: "フィードバックで最適な形に" },
+                  ].map((s) => (
+                    <li key={s.n} className="flex gap-4">
+                      <span className="text-xs tracking-phi text-gold">{s.n}</span>
+                      <div>
+                        <p className="text-sm font-bold">{s.t}</p>
+                        <p className="mt-0.5 text-[12px] text-paper/55">{s.d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <a
+                  href="https://hisashi9899.github.io/memeShift-portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-block text-sm font-bold text-gold"
+                >
+                  memeShift のデモを見る →
+                </a>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal className="mt-8">
+            <p className="text-sm leading-relaxed text-paper/55">
+              この「現場で使ってもらい、直し続ける」進め方が、医療DXを成功させる唯一の最適解だと
+              考えています。それを一人で完結できるのが Neutron です。
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* PRODUCTS */}
+      <section id="products" className="border-t border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-12 md:py-16">
+          <Reveal>
+            <span className="mb-4 block text-sm tracking-phi text-gold">PRODUCTS</span>
+            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold/20 bg-card/40 p-6 md:flex-row md:items-center">
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="text-lg font-extrabold">cryptoEngine</h3>
+                  <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-0.5 text-[10px] font-bold text-amber-200">
+                    提供停止中
+                  </span>
+                </div>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/60">
+                  暗号資産の自動売買エンジン。取引所側のセキュリティ事案を受け、新規の提供を停止しています。
+                  再開時期は未定です。
+                </p>
+              </div>
+              <a href="/crypto-engine" className="shrink-0 text-sm font-bold text-gold">
+                詳細を見る →
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -146,8 +231,9 @@ export default function GatePage() {
                 <tr><td className="text-paper/50">所在地</td><td>設立後記載</td></tr>
                 <tr><td className="text-paper/50">代表者</td><td>青木　常</td></tr>
                 <tr><td className="text-paper/50">設立</td><td>2026年予定</td></tr>
-                <tr><td className="text-paper/50">事業</td><td>システムエンジン開発</td></tr>
-                <tr><td className="text-paper/50">製品</td><td>完全自動暗号通貨トレードエンジン「<a href="/crypto-engine" className="font-bold text-gold underline underline-offset-4">cryptoEngine →</a>」</td></tr>
+                <tr><td className="text-paper/50">事業</td><td>ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
+                <tr><td className="text-paper/50">対応</td><td>東京拠点・全国（現場訪問）</td></tr>
+                <tr><td className="text-paper/50">製品</td><td>自動売買エンジン「<a href="/crypto-engine" className="font-bold text-gold underline underline-offset-4">cryptoEngine →</a>」（提供停止中）</td></tr>
               </tbody>
             </table>
           </Reveal>
@@ -160,7 +246,10 @@ export default function GatePage() {
           <Reveal className="mx-auto max-w-xl text-center">
             <span className="mb-2 block text-sm tracking-phi text-gold">CONTACT</span>
             <h2 className="text-2xl font-extrabold">お問い合わせ</h2>
-            <p className="mt-3 text-sm text-paper/60">cryptoEngineは現在、新規のお申し込みを停止しております。取材・提携は以下からどうぞ。返信先は neutron.aoki@gmail.com です。</p>
+            <p className="mt-3 text-sm text-paper/60">
+              開発のご相談はこちらから。まずは現場の課題と制約をお聞かせください。
+              初回はメールで完結します。返信先は neutron.aoki@gmail.com です。
+            </p>
             <p className="mt-2 text-sm"><a href="mailto:neutron.aoki@gmail.com" className="font-bold text-gold underline underline-offset-4">neutron.aoki@gmail.com に直接メールする</a></p>
             <form action="mailto:neutron.aoki@gmail.com?subject=%E3%80%90Neutron%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" method="post" encType="text/plain" className="mt-8 grid gap-3 text-left">
               <label className="text-xs tracking-widest text-gold">お名前</label>
@@ -175,8 +264,15 @@ export default function GatePage() {
         </div>
       </section>
 
-      <footer className="border-t border-gold/15 py-10 text-center text-xs text-paper/50">
-        © 2026 Neutron — Density × Truth × Beauty.
+      <footer className="border-t border-gold/15 py-10">
+        <div className="mx-auto flex max-w-phi flex-col items-center gap-4 px-5 text-xs text-paper/50 md:flex-row md:justify-between">
+          <span>© 2026 Neutron — Density × Truth × Beauty.</span>
+          <div className="flex gap-5">
+            <a className="hover:text-gold" href="/engineering">開発受託</a>
+            <a className="hover:text-gold" href="/engineering/healthcare">医療・ヘルスケア</a>
+            <a className="hover:text-gold" href="/engineering/en">English</a>
+          </div>
+        </div>
       </footer>
 
       {/* 代表からの手紙モーダル */}

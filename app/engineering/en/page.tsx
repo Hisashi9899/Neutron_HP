@@ -74,7 +74,7 @@ const PROCESS = [
 const FAQ = [
   { q: "How do we contract?", a: "As a contractor (time and materials or fixed scope). NDAs are welcome." },
   { q: "What is your availability?", a: "20-30 hours per week, one or two engagements in parallel, long-term preferred." },
-  { q: "Where are you based?", a: "Tokyo (JST). Remote-first, with overlap for your team." },
+  { q: "Where are you based?", a: "Tokyo (JST). I visit clients across Japan, and work remotely elsewhere." },
   { q: "How is communication handled?", a: "Async-first. Written updates twice a week, and written answers to questions." },
   { q: "Do you work in regulated domains?", a: "Yes: healthcare DX, financial systems and AI evaluation. I design for constraints, exceptions and audit trails." },
 ];
@@ -128,7 +128,7 @@ export default function EngineeringEnPage() {
               ))}
             </div>
             <p className="mt-6 text-[11px] text-paper/45">
-              Tokyo (JST) · contract · 20-30 hours per week · async-first
+              Tokyo (JST) · on-site visits in Japan · contract · 20-30 hours per week
             </p>
           </Reveal>
         </div>

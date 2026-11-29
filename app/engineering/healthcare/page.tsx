@@ -29,10 +29,10 @@ const CAPABILITIES = [
 ];
 
 const PROCESS = [
-  { no: "01", t: "2週間の診断", d: "業務フローと制約を伺い、1枚の計画に落とします。" },
+  { no: "01", t: "現場訪問・診断", d: "業務フローと制約を伺い、1枚の計画に落とします。" },
   { no: "02", t: "試作（合成データ）", d: "実患者データを使わず、動く形で検証します。" },
-  { no: "03", t: "本番化", d: "NDA、アクセス制御、監査ログを前提に整備します。" },
-  { no: "04", t: "引き継ぎ", d: "手順と設計判断を文書化して渡します。" },
+  { no: "03", t: "現場で試用・改善", d: "スタッフに触ってもらい、フィードバックで直します。" },
+  { no: "04", t: "本番化・引き継ぎ", d: "NDA・権限・監査ログを整え、手順と設計判断を文書化して渡します。" },
 ];
 
 const FAQ = [
@@ -47,6 +47,14 @@ const FAQ = [
   {
     q: "患者データの扱いは？",
     a: "初期フェーズでは実患者データを扱わず、合成データで検証します。本番接続は先方の管理下で、最小権限と監査ログを前提にします。",
+  },
+  {
+    q: "遠方でも依頼できますか？",
+    a: "はい。全国からご依頼を募集しています。東京を拠点に、首都圏は優先して訪問します。遠方はオンラインを併用しながら進めます。",
+  },
+  {
+    q: "交通費・宿泊費はかかりますか？",
+    a: "交通費・宿泊費は依頼企業様のご負担です。実費を事前にお見積りし、開発費とは分けてご提示します。",
   },
   {
     q: "医療機器プログラムの規制対応は？",
@@ -85,8 +93,9 @@ export default function HealthcarePage() {
               医療の現場を、<br />知っている開発者。
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
-              看護師として10年。いまはフルスペクトラムエンジニアとして、医療・ヘルスケアの
-              プロダクトを一人で作ります。制約・例外・監査証跡まで、現場の言葉で設計します。
+              看護師として10年。いまは一人のフルスペクトラムエンジニアとして、医療・介護の現場に伺い、
+              業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの
+              ソフトウェアを作ります。伴走型・完全オーダーメイドです。
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href={MAIL} className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
@@ -96,7 +105,7 @@ export default function HealthcarePage() {
               <a href="#why" className="btn-ghost rounded-md px-8 py-3">なぜ一人か</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
-              {["電子カルテ", "予約・受付", "シフト・勤務", "記録・連携", "AI評価"].map((t) => (
+              {["伴走型", "完全オーダーメイド", "現場訪問", "全国対応"].map((t) => (
                 <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
               ))}
             </div>
@@ -118,6 +127,44 @@ export default function HealthcarePage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section id="approach" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">APPROACH</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">伴走型・完全オーダーメイド</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              パッケージを現場に合わせるのではなく、現場そのものを見て、その現場のためだけに作ります。
+              医療DXが「導入されたのに使われない」で終わらない理由が、ここにあります。
+            </p>
+          </Reveal>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { no: "01", t: "現場に伺う", d: "業務フロー、動線、紙の併用、夜勤や急な欠勤などの例外まで、実際の現場で確認します。" },
+              { no: "02", t: "使う人と経営の両方に聞く", d: "スタッフの言葉をそのまま要件にし、経営の予算・管理体制・監査と矛盾しない形に落とします。" },
+              { no: "03", t: "導入後も一緒に直す", d: "実際に使ってもらい、フィードバックで改善します。その現場で最も使いやすい形になるまで。" },
+            ].map((s) => (
+              <div key={s.no} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                <span className="text-xs tracking-phi text-gold">{s.no}</span>
+                <p className="mt-2 font-bold">{s.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-paper/60">{s.d}</p>
+              </div>
+            ))}
+          </div>
+
+          <Reveal className="mt-8">
+            <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-6 md:p-8">
+              <p className="text-sm font-bold text-gold">世界でも他にない開発スタイル</p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/70">
+                看護師として10年、現場の制約と感情を知る人間が、企画・設計・実装・インフラ・運用まで
+                一人で担う。この組み合わせが、医療DXを「使われる形」にできる理由です。
+                分業では、現場の言葉が工程ごとに薄まります。一人なら、そのまま届きます。
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -310,36 +357,64 @@ export default function HealthcarePage() {
             <span className="text-sm tracking-phi text-gold">WORK</span>
             <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療・規制領域の実績</h2>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <a
-              href="https://hisashi9899.github.io/memeShift-portfolio/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
-            >
-              <span className="text-[11px] tracking-phi text-gold">医療・介護 / シフト作成</span>
-              <h3 className="mt-2 text-xl font-extrabold">memeShift</h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/65">
-                クリニック向けのシフト作成。制約で組めないとき、どこが何名足りないかを説明し、
-                修復ルートを提示します。Next.js 14・Laravel・独立したPHPスケジューラ・Docker・CI。
+          <Reveal className="mt-8">
+            <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7 md:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="text-[11px] tracking-phi text-gold">医療・介護 / 勤務表</span>
+                  <h3 className="mt-2 text-2xl font-extrabold">memeShift</h3>
+                </div>
+                <a
+                  href="https://hisashi9899.github.io/memeShift-portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost rounded-md px-6 py-2.5 text-sm"
+                >
+                  デモを見る →
+                </a>
+              </div>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-paper/70">
+                看護師長のシフト作成の負担から着想した、医療・介護の勤務表自動作成アプリ。
+                制約で組めないときは、どこが何名足りないかを説明し、修復ルートを提示します。
               </p>
-              <span className="mt-4 inline-block text-sm font-bold text-gold">デモを見る →</span>
-            </a>
+              <div className="mt-6 grid gap-3 md:grid-cols-4">
+                {[
+                  { n: "01", t: "現場の課題", d: "看護師長が毎日シフト作成に悩んでいた" },
+                  { n: "02", t: "試作", d: "制約の説明と修復ルートを実装" },
+                  { n: "03", t: "現場で運用", d: "某住宅型有料老人ホームの管理職が使用" },
+                  { n: "04", t: "改善", d: "フィードバックでその現場の最適な形に" },
+                ].map((s) => (
+                  <div key={s.n} className="rounded-xl border border-gold/20 bg-white/[0.02] p-4">
+                    <span className="text-[10px] tracking-phi text-gold">{s.n}</span>
+                    <p className="mt-1 text-sm font-bold">{s.t}</p>
+                    <p className="mt-1 text-[12px] leading-relaxed text-paper/55">{s.d}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-[11px] text-paper/45">
+                公開デモは合成データです。実在の人物・施設のデータは含みません。
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal className="mt-4">
             <a
               href="https://github.com/Hisashi9899/ai-eval-harness"
               target="_blank"
               rel="noopener noreferrer"
-              className="float-card rounded-2xl border border-gold/25 bg-card/60 p-7"
+              className="float-card flex flex-col justify-between gap-3 rounded-2xl border border-gold/25 bg-card/60 p-6 md:flex-row md:items-center"
             >
-              <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
-              <h3 className="mt-2 text-xl font-extrabold">ai-eval-harness</h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/65">
-                医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ハーネス。
-                版管理したケース、明示的な検査、CIゲート。
-              </p>
-              <span className="mt-4 inline-block text-sm font-bold text-gold">リポジトリを見る →</span>
+              <div>
+                <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
+                <h3 className="mt-1 text-lg font-extrabold">ai-eval-harness</h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper/65">
+                  医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ハーネス。
+                  版管理したケース、明示的な検査、CIゲート。
+                </p>
+              </div>
+              <span className="shrink-0 text-sm font-bold text-gold">リポジトリを見る →</span>
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -358,6 +433,37 @@ export default function HealthcarePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="area" className="border-b border-gold/15">
+        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+          <Reveal>
+            <span className="text-sm tracking-phi text-gold">AREA &amp; TRAVEL</span>
+            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">全国の現場に伺います</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+              東京を拠点に、首都圏は優先して訪問します。ただし、ご依頼は全国から募集しています。
+              場所に関係なく、アナログな業務で疲弊している現場を支えたいからです。
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { t: "拠点", d: "東京（JST）" },
+              { t: "訪問", d: "全国。首都圏は優先的に伺います。" },
+              { t: "出張費", d: "交通費・宿泊費は依頼企業様のご負担。実費を事前にお見積りします。" },
+            ].map((v) => (
+              <div key={v.t} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                <p className="text-sm font-bold text-gold">{v.t}</p>
+                <p className="mt-2 text-sm leading-relaxed text-paper/65">{v.d}</p>
+              </div>
+            ))}
+          </div>
+          <Reveal className="mt-6">
+            <p className="text-sm leading-relaxed text-paper/55">
+              出張費を分けてご負担いただくのは、案件ごとに条件を公平にするためです。
+              実費を事前にお見積りし、開発費とは分けてご提示します。
+            </p>
+          </Reveal>
         </div>
       </section>
 
