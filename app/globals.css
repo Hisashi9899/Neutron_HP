@@ -114,3 +114,93 @@ section[id] {
   .sig-ink.on { animation: none; }
   .sig-pen { display: none; }
 }
+
+/* ゲート（トップ）: 星から放射状に選択肢が現れる */
+.gate-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transform: rotate(var(--a)) translate(24px);
+}
+.gate-item.go {
+  animation: gateOut .9s cubic-bezier(.2,.7,.3,1) forwards;
+  animation-delay: var(--d);
+}
+@keyframes gateOut {
+  from { opacity: 0; transform: rotate(var(--a)) translate(24px); }
+  to { opacity: 1; transform: rotate(var(--a)) translate(var(--r)); }
+}
+.gate-item::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--r) - 92px);
+  top: -0.5px;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(53,208,224,0), rgba(53,208,224,.65));
+}
+.gate-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transform: translate(-50%,-50%) rotate(calc(-1 * var(--a)));
+}
+.gate-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #35D0E0;
+  box-shadow: 0 0 10px rgba(53,208,224,.9), 0 0 28px rgba(53,208,224,.45);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gate-link:hover .gate-dot {
+  transform: scale(1.4);
+  box-shadow: 0 0 16px rgba(143,227,240,.95), 0 0 44px rgba(53,208,224,.6);
+}
+.gate-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #E8EFF8;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.gate-link:hover .gate-label { color: #35D0E0; }
+.gate-en {
+  font-size: 9px;
+  letter-spacing: .24em;
+  color: rgba(232,239,248,.4);
+  text-transform: uppercase;
+}
+.gate-mobile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid rgba(53,208,224,.22);
+  border-radius: 10px;
+  background: rgba(13,20,32,.5);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .5s ease, transform .5s ease, border-color .2s ease;
+  text-decoration: none;
+}
+.gate-mobile.go { opacity: 1; transform: none; }
+.gate-mobile:hover { border-color: rgba(53,208,224,.6); }
+.gate-mobile .gate-label { font-size: 14px; }
+.gate-mobile .gate-dot {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 8px rgba(53,208,224,.8);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-item { opacity: 1; transform: rotate(var(--a)) translate(var(--r)); animation: none !important; }
+  .gate-mobile { opacity: 1; transform: none; }
+}
