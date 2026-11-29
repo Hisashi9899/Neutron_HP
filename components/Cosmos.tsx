@@ -131,11 +131,11 @@ export default function Cosmos({ variant = 2 }: { variant?: 1 | 2 | 3 }) {
       <svg ref={ref} className="absolute inset-0 h-full w-full" preserveAspectRatio="none" />
 
       {/* 核の後光 */}
-      <div className="absolute left-[70%] top-[34%] h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(143,227,240,.12)_0%,rgba(53,208,224,.06)_34%,transparent_68%)] blur-md md:left-[76%] md:top-[46%] md:h-[320px] md:w-[320px]" />
+      <div className="absolute left-[70%] top-[34%] h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(143,227,240,.12)_0%,rgba(53,208,224,.06)_34%,transparent_68%)] blur-md md:left-[76%] md:top-[46%] md:h-[320px] md:w-[320px] lg:left-[78%]" />
 
       {/* 軌道リング */}
       <svg
-        className="absolute left-[70%] top-[34%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-50 mix-blend-screen md:left-[76%] md:top-[46%] md:h-[560px] md:w-[560px] md:opacity-75"
+        className="absolute left-[70%] top-[34%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-40 mix-blend-screen md:left-[76%] md:top-[46%] md:h-[560px] md:w-[560px] md:opacity-50 lg:left-[78%] lg:opacity-75"
         viewBox="0 0 800 800"
         fill="none"
       >
@@ -150,7 +150,7 @@ export default function Cosmos({ variant = 2 }: { variant?: 1 | 2 | 3 }) {
 
       {/* 中性子星の核（ヘッダーと同じ o グリフ） */}
       <svg
-        className="absolute left-[76%] top-[46%] hidden h-[168px] w-[168px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_16px_rgba(53,208,224,.55)] md:block"
+        className="absolute left-[78%] top-[46%] hidden h-[150px] w-[150px] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_0_16px_rgba(53,208,224,.55)] lg:block"
         viewBox="-60 -60 120 120"
       >
         <NeutronGlyph id="hero-core" />
