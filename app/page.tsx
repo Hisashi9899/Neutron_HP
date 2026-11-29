@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import NeutronLogo from "../components/NeutronLogo";
 import LangSwitch from "../components/LangSwitch";
+import Cosmos from "../components/Cosmos";
 import { Reveal, usePhiReveal } from "../components/Reveal";
 
 const MAIL =
@@ -42,8 +43,8 @@ export default function GatePage() {
 
       {/* HERO */}
       <header className="relative overflow-hidden border-b border-gold/15">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_480px_at_50%_0%,rgba(201,168,106,.10),transparent_65%)]" />
-        <div className="relative mx-auto max-w-phi px-5 py-20 md:py-28">
+        <Cosmos />
+        <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
             <NeutronLogo size={240} tagline={false} />
             <p className="mt-10 text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</p>
@@ -296,7 +297,7 @@ export default function GatePage() {
           aria-label="代表からの言葉"
         >
           <div
-            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-gold/60 bg-deep p-8 text-paper shadow-[0_0_80px_rgba(201,168,106,.25)] md:p-10"
+            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-gold/60 bg-deep p-8 text-paper shadow-[0_0_80px_rgba(53,208,224,.25)] md:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -312,7 +313,7 @@ export default function GatePage() {
               className="mt-5 space-y-0 text-sm text-paper/85"
               style={{
                 lineHeight: "32px",
-                backgroundImage: "repeating-linear-gradient(transparent 0 31px, rgba(201,168,106,.28) 31px 32px)",
+                backgroundImage: "repeating-linear-gradient(transparent 0 31px, rgba(53,208,224,.28) 31px 32px)",
               }}
             >
               <p>Neutron代表の青木です。</p>
@@ -367,7 +368,7 @@ export default function GatePage() {
             </div>
             <div className="mt-6 text-right">
               <p className="text-[11px] tracking-[0.25em] text-paper/60">Neutron CEO / CTO / Full-Spectrum Engineer</p>
-              <p className="mt-1 font-script text-4xl text-gold drop-shadow-[0_0_12px_rgba(201,168,106,.45)]">Hisashi Aoki</p>
+              <p className="mt-1 font-script text-4xl text-gold drop-shadow-[0_0_12px_rgba(53,208,224,.45)]">Hisashi Aoki</p>
             </div>
           </div>
         </div>

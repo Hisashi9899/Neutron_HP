@@ -4,14 +4,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Neutronコーポレート: 深宇宙ブルー × 重力ゴールド
-        deep: "#0A0F2C",
-        deep2: "#111845",
-        ink: "#070B22",
-        card: "#121941",
-        paper: "#F5F7FA",
-        gold: "#C9A86A",
-        goldd: "#A8874E",
+        // Neutronコーポレート: 深宇宙（ミッドナイト）× 中性子シアン
+        deep: "#070B14",
+        deep2: "#0A101C",
+        ink: "#05080F",
+        card: "#0D1420",
+        paper: "#E8EFF8",
+        gold: "#35D0E0",
+        goldd: "#1FA8B8",
         // cryptoEngineプロダクト配色（実ダッシュボードと同一）
         navy: {
           950: "#070C18",

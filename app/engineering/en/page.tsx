@@ -2,6 +2,7 @@
 
 import NeutronLogo from "../../../components/NeutronLogo";
 import LangSwitch from "../../../components/LangSwitch";
+import Cosmos from "../../../components/Cosmos";
 import { Reveal, usePhiReveal } from "../../../components/Reveal";
 import StructureDiagram from "../../../components/StructureDiagram";
 import RequirementDrift from "../../../components/RequirementDrift";
@@ -109,8 +110,8 @@ export default function EngineeringEnPage() {
       </nav>
 
       <header className="relative overflow-hidden border-b border-gold/15">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(900px_460px_at_50%_8%,rgba(201,168,106,.10),transparent_65%)]" />
-        <div className="relative mx-auto max-w-phi px-5 py-20 md:py-28">
+        <Cosmos />
+        <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
             <span className="text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">

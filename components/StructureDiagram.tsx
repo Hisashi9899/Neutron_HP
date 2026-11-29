@@ -1,8 +1,8 @@
-const GOLD = "#C9A86A";
-const PAPER = "#E7EAF3";
+const GOLD = "#35D0E0";
+const PAPER = "#E8EFF8";
 const MUTED = "#8B96B0";
 const ROSE = "#E08A8A";
-const DARK = "#0C122B";
+const DARK = "#0A101C";
 
 const BAR_X = 118;
 const FULL = 324;
@@ -172,7 +172,7 @@ function SvgDiagram({ t, locale }: { t: Strings; locale: Locale }) {
       </defs>
 
       {/* ---------------- left: layered ---------------- */}
-      <rect x="0" y="0" width="500" height="420" rx="16" fill={DARK} stroke="rgba(201,168,106,0.25)" />
+      <rect x="0" y="0" width="500" height="420" rx="16" fill={DARK} stroke="rgba(53,208,224,0.25)" />
       <text x="28" y="44" fill={GOLD} fontSize="17" fontWeight="700">{t.multiTitle}</text>
       <text x="28" y="66" fill={MUTED} fontSize="11">{t.multiSub}</text>
 
@@ -182,7 +182,7 @@ function SvgDiagram({ t, locale }: { t: Strings; locale: Locale }) {
         return (
           <g key={t.layers[i]}>
             <text x="28" y={y + 13} fill={PAPER} fontSize="10">{t.layers[i]}</text>
-            <rect x={BAR_X} y={y} width={FULL} height="18" rx="3" fill="none" stroke="rgba(201,168,106,0.14)" />
+            <rect x={BAR_X} y={y} width={FULL} height="18" rx="3" fill="none" stroke="rgba(53,208,224,0.14)" />
             <rect x={BAR_X} y={y} width={len} height="18" rx="3" fill={GOLD} opacity={OPACITY[i]} />
             <text x={BAR_X + len + 8} y={y + 13} fill={PAPER} fontSize="11" fontWeight="700">
               {pct}%
@@ -193,7 +193,7 @@ function SvgDiagram({ t, locale }: { t: Strings; locale: Locale }) {
 
       <text x="28" y="252" fill={GOLD} fontSize="12" fontWeight="700">{t.caption}</text>
 
-      <line x1="28" y1="270" x2="470" y2="270" stroke="rgba(201,168,106,0.14)" />
+      <line x1="28" y1="270" x2="470" y2="270" stroke="rgba(53,208,224,0.14)" />
 
       <text x="28" y="292" fill={MUTED} fontSize="10">{t.period}</text>
       <rect x="28" y="300" width="110" height="10" fill={GOLD} opacity="0.28" />
@@ -213,7 +213,7 @@ function SvgDiagram({ t, locale }: { t: Strings; locale: Locale }) {
       <text x="28" y="415" fill={MUTED} fontSize="9">{t.changeNote}</text>
 
       {/* ---------------- right: one owner ---------------- */}
-      <rect x="540" y="0" width="500" height="420" rx="16" fill={DARK} stroke="rgba(201,168,106,0.45)" />
+      <rect x="540" y="0" width="500" height="420" rx="16" fill={DARK} stroke="rgba(53,208,224,0.45)" />
       <text x="568" y="44" fill={GOLD} fontSize="17" fontWeight="700">{t.oneTitle}</text>
       <text x="568" y="66" fill={MUTED} fontSize="11">{t.oneSub}</text>
 

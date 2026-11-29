@@ -158,7 +158,7 @@ export default function RequirementDrift({ locale = "ja" }: { locale?: Locale })
                 <svg width="14" height="18" viewBox="0 0 14 18" fill="none">
                   <path
                     d="M7 0v11M3 8.5L7 13l4-4.5"
-                    stroke="#C9A86A"
+                    stroke="#35D0E0"
                     strokeOpacity="0.55"
                     strokeWidth="1.4"
                     strokeLinecap="round"
