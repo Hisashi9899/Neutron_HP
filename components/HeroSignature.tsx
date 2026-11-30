@@ -82,7 +82,8 @@ export default function HeroSignature() {
       <p
         className={`sig-jp font-jp-warm mt-3 text-center text-[12px] leading-relaxed text-[#E9D3A8] md:text-[15px] ${step >= 4 ? "on" : ""}`}
       >
-        僕らの仕事は、たぶん、大切な人を思うことから始まるんだ
+        僕らの仕事は、たぶん、<br className="md:hidden" />
+        大切な人を思うことから始まるんだ
       </p>
     </div>
   );
