@@ -14,19 +14,19 @@ const MAIL =
 const CAPABILITIES = [
   {
     t: "予約・受付・問い合わせ",
-    d: "電話前提の導線を、Webと自動化で置き換えます。変更・キャンセル・問い合わせを、現場の負担なく回す形に。",
+    d: "電話前提の導線を、Webと自動化で置き換えます。変更・キャンセルも現場の負担なく。",
   },
   {
     t: "シフト・勤務管理",
-    d: "制約で組めないとき、どこが何名足りないかを説明し、修復ルートを提示します。夜勤・明け・連続勤務を前提に。",
+    d: "制約で組めないとき、どこが何名足りないかを説明し、修復ルートを出します。",
   },
   {
     t: "記録・連携・集計",
-    d: "入力の負荷を下げ、あとから監査できる形で残します。手作業の突合と転記を減らします。",
+    d: "入力の負荷を下げ、あとから監査できる形で残します。",
   },
   {
     t: "AIの評価・導入",
-    d: "誤案内・情報漏洩・危険な操作を、リリース前に測る仕組みを用意します。根拠と再現性のある評価です。",
+    d: "誤案内・情報漏洩・危険な操作を、リリース前に測る仕組みを用意します。",
   },
 ];
 
@@ -39,24 +39,16 @@ const PROCESS = [
 
 const FAQ = [
   {
-    q: "契約形態は？",
-    a: "業務委託です。時間単位の契約と、成果物単位の契約のどちらも選べます。NDAの締結も可能です。",
-  },
-  {
     q: "テスト版だけでも依頼できますか？",
     a: "はい。2週間のテスト版（目安¥30万〜）だけでも依頼できます。本番に進むかどうかは、テスト版を見てから決められます。",
   },
   {
-    q: "医療・介護以外も相談できますか？",
-    a: "基本は医療・介護・ヘルスケア領域です。業務系やAI評価など、近い領域であればご相談ください。",
+    q: "契約形態は？",
+    a: "業務委託です。時間単位の契約と、成果物単位の契約のどちらも選べます。NDAの締結も可能です。",
   },
   {
     q: "電子カルテとの連携は可能ですか？",
     a: "ベンダーの公開API・CSV・帳票など、接続可能な経路を前提に設計します。まずは読み取りから始め、書き込みは権限と監査を確認してからにします。",
-  },
-  {
-    q: "レセプト（診療報酬請求）は扱えますか？",
-    a: "請求そのものは専門ベンダーの領域です。周辺の突合・確認・集計など、手作業を減らす部分から支援します。",
   },
   {
     q: "患者データの扱いは？",
@@ -64,15 +56,7 @@ const FAQ = [
   },
   {
     q: "遠方でも依頼できますか？",
-    a: "はい。全国からご依頼を募集しています。東京を拠点に、首都圏は優先して訪問します。遠方はオンラインを併用しながら進めます。",
-  },
-  {
-    q: "交通費・宿泊費はかかりますか？",
-    a: "交通費・宿泊費は依頼企業様のご負担です。実費を事前にお見積りし、開発費とは分けてご提示します。",
-  },
-  {
-    q: "医療機器プログラムの規制対応は？",
-    a: "該当するかどうかの一次整理はできますが、薬事申請の代行は行いません。必要な場合は専門のコンサルタントと連携する前提で進めます。",
+    a: "はい。全国からご依頼を募集しています。東京を拠点に首都圏は優先して訪問します。交通費・宿泊費は依頼企業様のご負担で、実費を事前にお見積りします。",
   },
 ];
 
@@ -111,9 +95,8 @@ export default function EngineeringPage() {
               医療の現場を、<br />知っている開発者。
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
-              <span className="whitespace-nowrap">看護師として10年</span>。いまは一人のフルスペクトラムエンジニアとして、医療・介護の現場に伺い、
-              業務フロー、スタッフの声、経営の予算と管理まで聞いたうえで、その現場のためだけの
-              ソフトウェアを作ります。医療機関だけでなく、医療SaaS・ヘルスケアベンダーの開発も。
+              <span className="whitespace-nowrap">看護師として10年</span>。医療・介護の現場に伺い、業務フロー、スタッフの声、経営の予算まで聞いたうえで、
+              その現場のためだけのソフトウェアを作ります。医療SaaS・ヘルスケアベンダーも。
               伴走型・完全オーダーメイドです。
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
@@ -135,9 +118,9 @@ export default function EngineeringPage() {
       <section className="border-b border-gold/15">
         <div className="mx-auto grid max-w-phi gap-4 px-5 py-14 md:grid-cols-3 md:py-20">
           {[
-            { t: "現場が使えないは、設計の問題", d: "要件を写すだけでは、現場は回りません。入力の順序、例外の逃げ道、監査の残し方まで設計します。" },
-            { t: "制約を前提にする", d: "夜勤、明け、連続勤務、資格、人員配置。制約を後から足すのではなく、最初からモデルに入れます。" },
-            { t: "説明できる形で残す", d: "なぜその結果になったかを、画面とログの両方で説明できるようにします。" },
+            { t: "現場が使えないは、設計の問題", d: "要件を写すだけでは、現場は回りません。入力の順序、例外、監査まで設計します。" },
+            { t: "制約を前提にする", d: "夜勤・明け・資格・人員配置。制約は後から足さず、最初からモデルに入れます。" },
+            { t: "説明できる形で残す", d: "なぜその結果になったかを、画面とログで説明できるようにします。" },
           ].map((v, i) => (
             <Reveal key={v.t} kind="fade" delay={i * 0.18}>
               <div className="h-full rounded-2xl border border-gold/20 bg-card/50 p-7">
@@ -156,15 +139,14 @@ export default function EngineeringPage() {
             <h2 className="mt-2 sec-title">伴走型・完全オーダーメイド</h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
               パッケージを現場に合わせるのではなく、現場そのものを見て、その現場のためだけに作ります。
-              医療DXが「導入されたのに使われない」で終わらない理由が、ここにあります。
             </p>
           </Reveal>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
-              { no: "01", t: "現場に伺う", d: "業務フロー、動線、紙の併用、夜勤や急な欠勤などの例外まで、実際の現場で確認します。" },
-              { no: "02", t: "使う人と経営の両方に聞く", d: "スタッフの言葉をそのまま要件にし、経営の予算・管理体制・監査と矛盾しない形に落とします。" },
-              { no: "03", t: "導入後も一緒に直す", d: "実際に使ってもらい、フィードバックで改善します。その現場で最も使いやすい形になるまで。" },
+              { no: "01", t: "現場に伺う", d: "動線、紙の併用、夜勤や急な欠勤まで、実際の現場で確認します。" },
+              { no: "02", t: "使う人と経営の両方に聞く", d: "スタッフの言葉をそのまま要件にし、経営の予算・監査と矛盾しない形に落とします。" },
+              { no: "03", t: "導入後も一緒に直す", d: "実際に使ってもらい、その現場で最も使いやすい形になるまで直します。" },
             ].map((s) => (
               <div key={s.no} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
                 <span className="text-xs tracking-phi text-gold">{s.no}</span>
@@ -178,9 +160,8 @@ export default function EngineeringPage() {
             <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-6 md:p-8">
               <p className="text-sm font-bold text-gold">世界でも他にない開発スタイル</p>
               <p className="mt-3 text-sm leading-relaxed text-paper/70">
-                看護師として10年、現場の制約と感情を知る人間が、企画・設計・実装・インフラ・運用まで
-                一人で担う。この組み合わせが、医療DXを「使われる形」にできる理由です。
-                分業では、現場の言葉が工程ごとに薄まります。一人なら、そのまま届きます。
+                看護10年、現場の制約と感情を知る人間が、設計から運用まで一人で担う。
+                分業で薄まる現場の言葉が、そのまま届きます。
               </p>
             </div>
           </Reveal>
@@ -196,13 +177,13 @@ export default function EngineeringPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
               医療DXの失敗は、技術よりも「現場とのズレ」と「分業の隙間」で起きます。
-              Neutron は、看護10年の現場感覚と、設計から運用までの一人責任で、その2つを同時に減らします。
+              看護10年の現場感覚と、一人責任で、その2つを減らします。
             </p>
           </Reveal>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
-              { t: "コスト", d: "分業の人数分、管理・調整・品質保証のコストが乗ります。一人なら、その層がありません。" },
+              { t: "コスト", d: "分業の人数分、管理・調整・品質保証のコストが乗ります。" },
               { t: "コミュニケーション", d: "翻訳者がいない。現場の言葉が、そのまま設計に入ります。" },
               { t: "現場適合", d: "例外、夜勤、紙の併用。現場の現実を、最初からモデルに入れます。" },
             ].map((v) => (
@@ -227,9 +208,9 @@ export default function EngineeringPage() {
             <h3 className="text-xl font-extrabold md:text-2xl">医療DXが失敗する3つの原因</h3>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {[
-                { n: "01", t: "例外が仕様に載らない", d: "夜勤、代理入力、紙の併用。現場の例外が要件から抜け、導入後に「使えない」となります。" },
+                { n: "01", t: "例外が仕様に載らない", d: "夜勤、代理入力、紙の併用。例外が要件から抜け、使われません。" },
                 { n: "02", t: "翻訳者を通すうちに要件が劣化", d: "現場 → PM → エンジニアの間に、意図が削られていきます。" },
-                { n: "03", t: "ベンダー分業で連携が詰まる", d: "予約・カルテ・請求が別ベンダー。連携部分が誰の責任でもなくなり、そこで止まります。" },
+                { n: "03", t: "ベンダー分業で連携が詰まる", d: "予約・カルテ・請求が別ベンダー。連携部分が誰の担当でもなく止まります。" },
               ].map((c) => (
                 <div key={c.n} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
                   <span className="text-xs tracking-phi text-gold">{c.n}</span>
@@ -242,16 +223,14 @@ export default function EngineeringPage() {
               <p className="text-sm font-bold text-gold">Neutron の対処</p>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed text-paper/70">
                 <li>・看護10年の現場感覚で、例外と運用まで聞き取る</li>
-                <li>・2週間で触れる形を出し、現場の反応で直す</li>
-                <li>・設計から運用まで一人で持つため、連携の隙間がない</li>
-                <li>・監査ログ・権限・説明可能性を、最初から設計に入れる</li>
-                <li>・設計判断と手順を文書化し、属人化を避けて納品する</li>
+                <li>・2週間のテスト版を出し、現場の反応で直す</li>
+                <li>・設計から運用まで一人。連携の隙間がない</li>
+                <li>・監査ログ・権限・文書化まで、最初から</li>
               </ul>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-paper/60">
-              一方で、次のような場合は一人が最適ではありません。
-              24時間365日の大規模運用を即時必要とする、複数ベンダーの契約が固定されている、
-              数十人月の一括開発。その場合は、協力会社との連携や段階分割をご提案します。
+              大規模な24時間運用や数十人月の一括開発は、体制を組む方が適切です。
+              段階分割や協力会社との連携をご提案します。
             </p>
           </Reveal>
         </div>
@@ -265,9 +244,8 @@ export default function EngineeringPage() {
               外注費が膨らむ理由は、<br className="hidden md:block" />技術ではなく「層」にあります。
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
-              日本の受託開発では、元請け → 下請け → 再下請けと層が重なります。
-              層ごとに管理費と利益が乗り、要件は言い換えられ、変更は承認の往復になります。
-              これは特定の会社の問題ではなく、構造の性質です。
+              元請け → 下請け → 再下請け。層ごとに管理費と利益が乗り、要件は言い換えられ、
+              変更は承認の往復になります。
             </p>
             <p className="mt-5 text-base font-extrabold text-gold md:text-lg">
               同じ予算でも、実装に届くのは約半分。変更は層を往復して数週間。
@@ -280,50 +258,6 @@ export default function EngineeringPage() {
               ※ 割合は構造を示すための例です。実際の水準は契約・規模・工程により異なります。
               各層で管理費・利益・再委託費が乗るため、実装に届く金額は小さくなります。
             </p>
-          </Reveal>
-
-          <Reveal className="mt-12">
-            <h3 className="text-xl font-extrabold md:text-2xl">層が増えると、何が起きるか</h3>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {[
-                {
-                  n: "01",
-                  t: "コストの積み上げ",
-                  d: "各層が管理費と利益を乗せます。同じ成果物でも、層の数だけ価格が上がります。",
-                },
-                {
-                  n: "02",
-                  t: "要件の劣化",
-                  d: "現場の言葉が、層ごとに仕様書へ言い換えられます。例外やニュアンスが削られ、導入後に「違う」となります。",
-                },
-                {
-                  n: "03",
-                  t: "変更の遅さ",
-                  d: "変更は層を往復します。見積 → 承認 → 再委託 → 実装で、小さな変更に数週間かかります。",
-                },
-                {
-                  n: "04",
-                  t: "期間の長期化",
-                  d: "各層のキックオフ、レビュー、結合テストが直列に並びます。待ち時間が工程に埋め込まれます。",
-                },
-                {
-                  n: "05",
-                  t: "責任の空白",
-                  d: "予約・カルテ・請求が別ベンダーだと、連携部分が誰の担当でもなくなります。そこで止まります。",
-                },
-                {
-                  n: "06",
-                  t: "改善の停止",
-                  d: "変更が高く遅いので、現場が改善を諦めます。使われないシステムが残ります。",
-                },
-              ].map((c) => (
-                <div key={c.n} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
-                  <span className="text-xs tracking-phi text-gold">{c.n}</span>
-                  <p className="mt-2 font-bold">{c.t}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-paper/60">{c.d}</p>
-                </div>
-              ))}
-            </div>
           </Reveal>
 
           <Reveal className="mt-8">
@@ -347,9 +281,8 @@ export default function EngineeringPage() {
               </div>
             </div>
             <p className="mt-5 text-sm leading-relaxed text-paper/60">
-              ただし、多重下請けは大規模・長期・複数社の調整では合理的な仕組みです。
-              問題は、小〜中規模の医療DXにその構造をそのまま持ち込むと、
-              管理のオーバーヘッドが成果物より大きくなることです。
+              多重下請けは、大規模・長期の調整では合理的です。問題は、小〜中規模の医療DXに
+              持ち込むと、管理の負担が成果物より大きくなることです。
             </p>
           </Reveal>
         </div>
@@ -395,15 +328,33 @@ export default function EngineeringPage() {
                 </a>
               </div>
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-paper/70">
-                看護師長のシフト作成の負担から着想した、医療・介護の勤務表自動作成アプリ。
-                制約で組めないときは、どこが何名足りないかを説明し、修復ルートを提示します。
+                看護師長のシフト作成の負担から着想した、医療・介護の勤務表アプリ。
+                組めない理由と、修復ルートを説明します。
               </p>
+
+              <div className="mt-6 grid gap-3 md:grid-cols-2">
+                <div className="rounded-xl border border-gold/15 bg-ink/40 p-5">
+                  <p className="text-[10px] tracking-phi text-paper/40">BEFORE</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/60">
+                    紙とExcelで、毎日のように組み替え。制約が重なると、どこが足りないかを
+                    説明できないまま、時間が消えていた。
+                  </p>
+                </div>
+                <div className="rounded-xl border border-gold/30 bg-gold/[0.04] p-5">
+                  <p className="text-[10px] tracking-phi text-gold">AFTER</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/80">
+                    組めない理由と修復ルートを画面で説明。変更はその場で試せて、
+                    現場の言葉のまま直せる。
+                  </p>
+                </div>
+              </div>
+
               <div className="mt-6 grid gap-3 md:grid-cols-4">
                 {[
-                  { n: "01", t: "現場の課題", d: "看護師長が毎日シフト作成に悩んでいた" },
-                  { n: "02", t: "テスト版", d: "制約の説明と修復ルートを実装" },
-                  { n: "03", t: "現場で運用", d: "某住宅型有料老人ホームの管理職が使用" },
-                  { n: "04", t: "改善", d: "フィードバックでその現場の最適な形に" },
+                  { n: "01", t: "現場の課題", d: "看護師長が毎日シフトに悩んでいた" },
+                  { n: "02", t: "テスト版", d: "制約の説明と修復ルート" },
+                  { n: "03", t: "現場で運用", d: "住宅型有料老人ホームの管理職が使用" },
+                  { n: "04", t: "改善", d: "フィードバックで最適な形に" },
                 ].map((s) => (
                   <div key={s.n} className="rounded-xl border border-gold/20 bg-white/[0.02] p-4">
                     <span className="text-[10px] tracking-phi text-gold">{s.n}</span>
@@ -518,7 +469,7 @@ export default function EngineeringPage() {
             <span className="sec-label">AREA &amp; TRAVEL</span>
             <h2 className="mt-2 sec-title">全国の現場に伺います</h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
-              東京を拠点に、首都圏は優先して訪問します。ただし、ご依頼は全国から募集しています。
+              東京を拠点に、首都圏は優先して訪問します。ご依頼は全国から。
               場所に関係なく、アナログな業務で疲弊している現場を支えたいからです。
             </p>
           </Reveal>
@@ -536,8 +487,7 @@ export default function EngineeringPage() {
           </div>
           <Reveal className="mt-6">
             <p className="text-sm leading-relaxed text-paper/55">
-              出張費を分けてご負担いただくのは、案件ごとに条件を公平にするためです。
-              実費を事前にお見積りし、開発費とは分けてご提示します。
+              出張費を分けるのは、案件ごとに公平にするためです。実費としてお見積りします。
             </p>
           </Reveal>
         </div>
@@ -585,7 +535,7 @@ export default function EngineeringPage() {
             <h2 className="mt-2 sec-title">医療・ヘルスケアの開発相談</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
               まずは現状の業務フローと制約をお聞かせください。2週間で何を検証できるかを1枚にしてお返しします。
-              メールで完結できます。
+              メールで完結できます。医療・介護以外も、近い領域であればご相談ください。
             </p>
             <div className="mt-7 flex flex-wrap gap-4">
               <a href={MAIL} className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
