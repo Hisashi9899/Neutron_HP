@@ -553,7 +553,7 @@ export default function EngineeringPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span>© {new Date().getFullYear()} Neutron</span>
           <div className="flex gap-5">
-            <a className="hover:text-gold" href="/engineering">開発受託</a>
+            <a className="hover:text-gold" href="/engineering">医療ソフト開発</a>
             <a className="hover:text-gold" href="/engineering/en">English</a>
             <a className="hover:text-gold" href="/">トップ</a>
           </div>
