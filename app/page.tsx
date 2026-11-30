@@ -6,7 +6,7 @@ import HeroSignature from "../components/HeroSignature";
 import LangSwitch from "../components/LangSwitch";
 
 const ITEMS = [
-  { label: "開発受託", en: "Engineering", href: "/engineering", angle: 195 },
+  { label: "医療ソフト開発", en: "Healthcare Software", href: "/engineering", angle: 195 },
   { label: "会社概要", en: "Company", href: "/company", angle: 345 },
   { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
 ];

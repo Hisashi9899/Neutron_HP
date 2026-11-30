@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-const TITLE = "Software engineering services | Neutron";
+const TITLE = "Healthcare software engineering | Neutron";
 const DESCRIPTION =
-  "Full-spectrum product engineering from one owner: architecture, frontend, backend, infrastructure, CI/CD and operations. Regulated, audit-heavy products: healthcare, financial systems, AI evaluation. Based in Tokyo, contract, 20-30 hours per week.";
+  "Healthcare software, built on site in Japan. On-site discovery, a two-week test version, production, and the operation after launch. Ten years as a nurse, one full-spectrum engineer. Tokyo (JST), contract, nationwide.";
 
 export const metadata: Metadata = {
   title: TITLE,

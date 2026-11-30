@@ -42,27 +42,27 @@ const WORK = [
 const SERVICES = [
   {
     no: "01",
-    title: "Prototype build",
-    lead: "Idea to something you can use.",
+    title: "Test version",
+    lead: "Two weeks, something you can touch.",
     body:
-      "Scoping, design, implementation and deployment by one owner. A working core in two weeks, then weekly vertical slices.",
-    meta: ["Prototype: 2 weeks", "Standard: 4-6 weeks", "From USD 2,000"],
+      "On-site discovery, then a test version in two weeks. You use it with your team, and we agree the production plan, cost and timeline before you commit.",
+    meta: ["2 weeks", "From USD 2,000", "Production plan included"],
   },
   {
     no: "02",
-    title: "Production system + CI/CD",
-    lead: "From working to operable.",
+    title: "Production build",
+    lead: "From the test version to production.",
     body:
-      "Infrastructure as code, pipelines, monitoring, backups and rollback. Handed over in a state where changes are not frightening.",
-    meta: ["1-3 months", "From USD 7,000"],
+      "Built from what the test version taught us. Permissions, audit logs and backups, with support until it is in daily use.",
+    meta: ["1-3 months", "From USD 7,000", "Long-term operation available"],
   },
   {
     no: "03",
-    title: "Fractional engineering",
-    lead: "Senior time, without a full-time hire.",
+    title: "Monthly support (short-term)",
+    lead: "One month at a time.",
     body:
-      "20-30 hours per week on architecture, code review and the highest-risk implementation. One or two clients in parallel.",
-    meta: ["80-120 hours per month", "From USD 5,500/month"],
+      "Architecture, code review and the highest-risk implementation, by the month. For short engagements.",
+    meta: ["80-120 hours per month", "From USD 5,500/month", "One month minimum"],
   },
 ];
 
@@ -75,10 +75,10 @@ const PROCESS = [
 
 const FAQ = [
   { q: "How do we contract?", a: "As a contractor (time and materials or fixed scope). NDAs are welcome." },
-  { q: "What is your availability?", a: "20-30 hours per week, one or two engagements in parallel, long-term preferred." },
+  { q: "Can I start with just the test version?", a: "Yes. The two-week test version (from USD 2,000) stands alone. You decide on production after you have used it." },
   { q: "Where are you based?", a: "Tokyo (JST). I visit clients across Japan, and work remotely elsewhere." },
   { q: "How is communication handled?", a: "Async-first. Written updates twice a week, and written answers to questions." },
-  { q: "Do you work in regulated domains?", a: "Yes: healthcare DX, financial systems and AI evaluation. I design for constraints, exceptions and audit trails." },
+  { q: "Do you work outside healthcare?", a: "Healthcare, care and health-tech are the focus. Adjacent work (internal tools, AI evaluation) is considered case by case." },
 ];
 
 export default function EngineeringEnPage() {
@@ -92,10 +92,9 @@ export default function EngineeringEnPage() {
             <NeutronLogo size={150} tagline={false} />
           </a>
           <div className="hidden items-center gap-6 text-sm text-paper/70 md:flex">
-            <a className="text-gold" href="/engineering/en">Engineering</a>
+            <a className="text-gold" href="/engineering/en">Healthcare</a>
             <a className="transition hover:text-gold" href="#why">Why</a>
             <a className="transition hover:text-gold" href="#work">Work</a>
-            <a className="transition hover:text-gold" href="/engineering/healthcare">Healthcare</a>
             <a className="transition hover:text-gold" href="#contact">Contact</a>
           </div>
           <div className="flex items-center gap-3">
@@ -113,14 +112,14 @@ export default function EngineeringEnPage() {
         <Cosmos />
         <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">NEUTRON — SOFTWARE ENGINEERING</span>
+            <span className="text-sm tracking-phi text-gold">NEUTRON — HEALTHCARE SOFTWARE</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
-              Zero to shipped,<br /> by one owner.
+              Healthcare software,<br /> built on site.
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 md:text-lg">
-              I design, build and ship web apps, APIs and AI systems end to end:
-              architecture, frontend, backend, infrastructure, CI/CD and operations.
-              No handoffs between teams, because there is one owner.
+              I design, build and ship healthcare software end to end: on-site discovery,
+              a test version in two weeks, production, and the operation after launch.
+              Ten years as a nurse; one full-spectrum engineer. No handoffs between teams.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href={MAIL} className="btn-gold cta-shine rounded-md px-8 py-3 font-bold">
@@ -129,12 +128,12 @@ export default function EngineeringEnPage() {
               <a href="#work" className="btn-ghost rounded-md px-8 py-3">See the work</a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2 text-[11px] tracking-phi text-paper/50">
-              {["Healthcare DX", "Financial systems", "AI evaluation", "Audit-heavy products"].map((t) => (
+              {["Healthcare only", "On-site in Japan", "Test version first", "Nationwide"].map((t) => (
                 <span key={t} className="rounded-full border border-gold/25 px-3 py-1">{t}</span>
               ))}
             </div>
             <p className="mt-6 text-[11px] text-paper/45">
-              Tokyo (JST) · on-site visits in Japan · contract · 20-30 hours per week
+              Tokyo (JST) · on-site visits in Japan · contract
             </p>
           </Reveal>
         </div>
@@ -349,7 +348,7 @@ export default function EngineeringEnPage() {
           <span>© {new Date().getFullYear()} Neutron</span>
           <div className="flex gap-5">
             <a className="hover:text-gold" href="/engineering">日本語</a>
-            <a className="hover:text-gold" href="/engineering/healthcare">Healthcare</a>
+            <a className="hover:text-gold" href="/company">Company</a>
             <a className="hover:text-gold" href="/">Home</a>
           </div>
         </div>

@@ -27,7 +27,7 @@ export default function ContactPage() {
             <NeutronLogo size={150} tagline={false} />
           </a>
           <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
-            <a className="transition hover:text-gold" href="/engineering">開発受託</a>
+            <a className="transition hover:text-gold" href="/engineering">医療ソフト開発</a>
             <a className="transition hover:text-gold" href="/company">会社概要</a>
             <a className="text-gold" href="/contact">お問い合わせ</a>
           </div>
@@ -114,7 +114,7 @@ export default function ContactPage() {
           <span>© {new Date().getFullYear()} Neutron</span>
           <div className="flex gap-5">
             <a className="hover:text-gold" href="/">トップ</a>
-            <a className="hover:text-gold" href="/engineering">開発受託</a>
+            <a className="hover:text-gold" href="/engineering">医療ソフト開発</a>
             <a className="hover:text-gold" href="/company">会社概要</a>
           </div>
         </div>
