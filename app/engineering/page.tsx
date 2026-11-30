@@ -106,7 +106,7 @@ export default function EngineeringPage() {
         <Cosmos />
         <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">FOR HEALTHCARE / MEDICAL &amp; CARE</span>
+            <span className="sec-label">FOR HEALTHCARE / MEDICAL &amp; CARE</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
               医療の現場を、<br />知っている開発者。
             </h1>
@@ -150,10 +150,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="approach" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">APPROACH</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">伴走型・完全オーダーメイド</h2>
+            <span className="sec-label">APPROACH</span>
+            <h2 className="mt-2 sec-title">伴走型・完全オーダーメイド</h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
               パッケージを現場に合わせるのではなく、現場そのものを見て、その現場のためだけに作ります。
               医療DXが「導入されたのに使われない」で終わらない理由が、ここにあります。
@@ -188,10 +188,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="why" className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">WHY NEUTRON</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+            <span className="sec-label">WHY NEUTRON</span>
+            <h2 className="mt-2 sec-title">
               外注先を一社増やすのではなく、<br className="hidden md:block" />責任者を一人にする。
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
@@ -258,10 +258,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="structure" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">STRUCTURE</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+            <span className="sec-label">STRUCTURE</span>
+            <h2 className="mt-2 sec-title">
               外注費が膨らむ理由は、<br className="hidden md:block" />技術ではなく「層」にあります。
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
@@ -356,10 +356,10 @@ export default function EngineeringPage() {
       </section>
 
       <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">WHAT WE BUILD</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">できること</h2>
+            <span className="sec-label">WHAT WE BUILD</span>
+            <h2 className="mt-2 sec-title">できること</h2>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {CAPABILITIES.map((c) => (
@@ -373,10 +373,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="work" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">WORK</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療・規制領域の実績</h2>
+            <span className="sec-label">WORK</span>
+            <h2 className="mt-2 sec-title">医療・規制領域の実績</h2>
           </Reveal>
           <Reveal className="mt-8">
             <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7 md:p-9">
@@ -440,10 +440,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="packages" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">PACKAGES</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">テスト版から、本番へ。</h2>
+            <span className="sec-label">PACKAGES</span>
+            <h2 className="mt-2 sec-title">テスト版から、本番へ。</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/60">
               まず2週間のテスト版で、現場に触ってもらう。導入するかどうかは、それから決めてください。
             </p>
@@ -490,10 +490,10 @@ export default function EngineeringPage() {
       </section>
 
       <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">PROCESS</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">進め方</h2>
+            <span className="sec-label">PROCESS</span>
+            <h2 className="mt-2 sec-title">進め方</h2>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-4">
             {PROCESS.map((p) => (
@@ -513,10 +513,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="area" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">AREA &amp; TRAVEL</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">全国の現場に伺います</h2>
+            <span className="sec-label">AREA &amp; TRAVEL</span>
+            <h2 className="mt-2 sec-title">全国の現場に伺います</h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
               東京を拠点に、首都圏は優先して訪問します。ただし、ご依頼は全国から募集しています。
               場所に関係なく、アナログな業務で疲弊している現場を支えたいからです。
@@ -544,10 +544,10 @@ export default function EngineeringPage() {
       </section>
 
       <section className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">DATA &amp; COMPLIANCE</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">データの扱い</h2>
+            <span className="sec-label">DATA &amp; COMPLIANCE</span>
+            <h2 className="mt-2 sec-title">データの扱い</h2>
             <ul className="mt-6 space-y-3 text-sm leading-relaxed text-paper/70">
               <li>・初期フェーズでは実患者データを扱わず、テスト用のデータ（合成データ）で検証します。</li>
               <li>・本番接続は先方の管理下で行い、最小権限と監査ログを前提にします。</li>
@@ -559,10 +559,10 @@ export default function EngineeringPage() {
       </section>
 
       <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">FAQ</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">よくある質問</h2>
+            <span className="sec-label">FAQ</span>
+            <h2 className="mt-2 sec-title">よくある質問</h2>
           </Reveal>
           <div className="mt-8 divide-y divide-gold/15 border-y border-gold/15">
             {FAQ.map((f) => (
@@ -579,10 +579,10 @@ export default function EngineeringPage() {
       </section>
 
       <section id="contact" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">CONTACT</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">医療・ヘルスケアの開発相談</h2>
+            <span className="sec-label">CONTACT</span>
+            <h2 className="mt-2 sec-title">医療・ヘルスケアの開発相談</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
               まずは現状の業務フローと制約をお聞かせください。2週間で何を検証できるかを1枚にしてお返しします。
               メールで完結できます。

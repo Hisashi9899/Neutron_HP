@@ -112,7 +112,7 @@ export default function EngineeringEnPage() {
         <Cosmos />
         <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">NEUTRON — HEALTHCARE SOFTWARE</span>
+            <span className="sec-label">NEUTRON — HEALTHCARE SOFTWARE</span>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
               Healthcare software,<br /> built on site.
             </h1>
@@ -157,10 +157,10 @@ export default function EngineeringEnPage() {
       </section>
 
       <section id="why" className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">WHY ONE OWNER</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">
+            <span className="sec-label">WHY ONE OWNER</span>
+            <h2 className="mt-2 sec-title">
               The cost, the delay and the rigidity<br className="hidden md:block" /> come from the layers.
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
@@ -210,10 +210,10 @@ export default function EngineeringEnPage() {
       </section>
 
       <section id="work" className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">WORK</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Selected work</h2>
+            <span className="sec-label">WORK</span>
+            <h2 className="mt-2 sec-title">Selected work</h2>
             <p className="mt-3 max-w-2xl text-sm text-paper/60">
               Every project has a public demo and source. Synthetic data only: no real people, facilities or accounts.
             </p>
@@ -244,10 +244,10 @@ export default function EngineeringEnPage() {
       </section>
 
       <section className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">SERVICES</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">How I can help</h2>
+            <span className="sec-label">SERVICES</span>
+            <h2 className="mt-2 sec-title">How I can help</h2>
             <p className="mt-3 max-w-2xl text-sm text-paper/60">
               Prices are starting points. After a short scope, the number is fixed.
             </p>
@@ -271,10 +271,10 @@ export default function EngineeringEnPage() {
       </section>
 
       <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">PROCESS</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">How it runs</h2>
+            <span className="sec-label">PROCESS</span>
+            <h2 className="mt-2 sec-title">How it runs</h2>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-4">
             {PROCESS.map((p) => (
@@ -289,10 +289,10 @@ export default function EngineeringEnPage() {
       </section>
 
       <section className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">FAQ</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Questions</h2>
+            <span className="sec-label">FAQ</span>
+            <h2 className="mt-2 sec-title">Questions</h2>
           </Reveal>
           <div className="mt-8 divide-y divide-gold/15 border-y border-gold/15">
             {FAQ.map((f) => (
@@ -309,10 +309,10 @@ export default function EngineeringEnPage() {
       </section>
 
       <section id="contact" className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
-            <span className="text-sm tracking-phi text-gold">CONTACT</span>
-            <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Get in touch</h2>
+            <span className="sec-label">CONTACT</span>
+            <h2 className="mt-2 sec-title">Get in touch</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/65">
               Send the goal and the constraints. I will reply with one page on what can be validated in two weeks.
               Email is enough; a call is optional.

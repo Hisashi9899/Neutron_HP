@@ -45,7 +45,7 @@ export default function ContactPage() {
       <header className="relative overflow-hidden border-b border-gold/15">
         <Cosmos />
         <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-24">
-          <span className="text-sm tracking-phi text-gold">CONTACT</span>
+          <span className="sec-label">CONTACT</span>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">お問い合わせ</h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-paper/70 md:text-base">
             開発のご相談はこちらから。まずは現場の課題と制約をお聞かせください。
@@ -57,8 +57,8 @@ export default function ContactPage() {
       <section className="border-b border-gold/15">
         <div className="mx-auto grid max-w-phi gap-10 px-5 py-16 md:grid-cols-[1fr_1.1fr] md:py-20">
           <div>
-            <span className="mb-2 block text-sm tracking-phi text-gold">DIRECT</span>
-            <h2 className="text-2xl font-extrabold">メールで相談する</h2>
+            <span className="mb-2 block sec-label">DIRECT</span>
+            <h2 className="sec-title">メールで相談する</h2>
             <p className="mt-4 text-sm leading-relaxed text-paper/65">
               件名は「開発のご相談」で構いません。現場の状況、困っていること、予算の目安を
               簡単に書いていただければ十分です。
@@ -86,7 +86,7 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-2xl border border-gold/25 bg-card/40 p-6 md:p-8">
-            <span className="mb-2 block text-sm tracking-phi text-gold">FORM</span>
+            <span className="mb-2 block sec-label">FORM</span>
             <h2 className="text-xl font-extrabold">フォームから送る</h2>
             <p className="mt-2 text-[12px] text-paper/50">
               送信するとメールソフトが開きます。

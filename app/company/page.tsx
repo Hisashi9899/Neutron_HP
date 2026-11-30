@@ -46,7 +46,7 @@ export default function CompanyPage() {
       <header className="relative overflow-hidden border-b border-gold/15">
         <Cosmos />
         <div className="relative z-10 mx-auto max-w-phi px-5 py-20 md:py-24">
-          <span className="text-sm tracking-phi text-gold">COMPANY</span>
+          <span className="sec-label">COMPANY</span>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">会社概要</h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-paper/70 md:text-base">
             Neutronは、看護師10年の現場経験と、設計から運用までを一人で担うフルスペクトラムの技術で、
@@ -58,8 +58,8 @@ export default function CompanyPage() {
       <section className="border-b border-gold/15">
         <div className="mx-auto grid max-w-phi gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
           <div>
-            <span className="mb-2 block text-sm tracking-phi text-gold">PHILOSOPHY</span>
-            <h2 className="text-2xl font-extrabold">技術と美学</h2>
+            <span className="mb-2 block sec-label">PHILOSOPHY</span>
+            <h2 className="sec-title">技術と美学</h2>
             <ul className="mt-5 space-y-5 text-sm text-paper/70">
               <li><b className="text-gold">技術力</b> — CEO/CTO/フルスペクトラムエンジニア</li>
               <li>
@@ -83,8 +83,8 @@ export default function CompanyPage() {
           </div>
 
           <div>
-            <span className="mb-2 block text-sm tracking-phi text-gold">COMPANY</span>
-            <h2 className="text-2xl font-extrabold">会社情報</h2>
+            <span className="mb-2 block sec-label">COMPANY</span>
+            <h2 className="sec-title">会社情報</h2>
             <table className="mt-5 w-full text-sm">
               <tbody className="[&_td]:border-b [&_td]:border-gold/15 [&_td]:py-3">
                 <tr><td className="w-28 text-paper/50">会社名</td><td className="font-bold">Neutron</td></tr>
