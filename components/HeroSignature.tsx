@@ -16,10 +16,12 @@ export default function HeroSignature() {
     const t1 = window.setTimeout(() => setStep(1), 200);
     const t2 = window.setTimeout(() => setStep(2), 1250);
     const t3 = window.setTimeout(() => setStep(3), 2400);
+    const t4 = window.setTimeout(() => setStep(4), 4500);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
+      window.clearTimeout(t4);
     };
   }, []);
 
@@ -76,6 +78,12 @@ export default function HeroSignature() {
           />
         </div>
       </div>
+
+      <p
+        className={`sig-jp font-jp-warm mt-3 text-center text-[12px] leading-relaxed text-[#E9D3A8] md:text-[15px] ${step >= 4 ? "on" : ""}`}
+      >
+        僕らの仕事は、たぶん、大切な人を思うことから始まるんだ
+      </p>
     </div>
   );
 }

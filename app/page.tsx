@@ -21,7 +21,7 @@ export default function GatePage() {
       setOpen(true);
       return;
     }
-    const t = window.setTimeout(() => setOpen(true), 4600);
+    const t = window.setTimeout(() => setOpen(true), 5600);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -52,7 +52,9 @@ export default function GatePage() {
               }
             >
               <a href={it.href} className="gate-link" aria-label={it.label}>
-                <span className="gate-dot" />
+                <svg className="gate-star" viewBox="0 0 24 24" aria-hidden="true" style={{ animationDelay: `${i * 0.7}s` }}>
+                  <path d="M12 0C13.2 6.8 17.2 10.8 24 12C17.2 13.2 13.2 17.2 12 24C10.8 17.2 6.8 13.2 0 12C6.8 10.8 10.8 6.8 12 0Z" />
+                </svg>
                 <span className="gate-label">{it.label}</span>
                 <span className="gate-en">{it.en}</span>
               </a>
@@ -69,7 +71,9 @@ export default function GatePage() {
               className={`gate-mobile ${open ? "go" : ""}`}
               style={{ transitionDelay: `${open ? 0.1 + i * 0.12 : 0}s` }}
             >
-              <span className="gate-dot" />
+              <svg className="gate-star" viewBox="0 0 24 24" aria-hidden="true" style={{ animationDelay: `${i * 0.7}s` }}>
+                <path d="M12 0C13.2 6.8 17.2 10.8 24 12C17.2 13.2 13.2 17.2 12 24C10.8 17.2 6.8 13.2 0 12C6.8 10.8 10.8 6.8 12 0Z" />
+              </svg>
               <span className="gate-label">{it.label}</span>
               <span className="gate-en ml-auto">{it.en}</span>
             </a>
