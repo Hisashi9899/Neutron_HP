@@ -27,8 +27,8 @@ export default function CompanyPage() {
           <a href="/" aria-label="Neutron トップ">
             <NeutronLogo size={150} tagline={false} />
           </a>
-          <div className="hidden items-center gap-5 text-sm text-paper/70 md:flex">
-            <a className="transition hover:text-gold" href="/engineering">医療専門ソフトウェア開発</a>
+          <div className="hidden items-center gap-4 text-sm text-paper/70 md:flex">
+            <a className="transition hover:text-gold" href="/engineering">医療系専門ソフトウェア開発</a>
             <a className="text-gold" href="/company">会社概要</a>
             <a className="transition hover:text-gold" href="/contact">お問い合わせ</a>
             <a className="transition hover:text-gold" href="/">トップ</a>
@@ -91,7 +91,7 @@ export default function CompanyPage() {
                 <tr><td className="text-paper/50">所在地</td><td>設立後記載</td></tr>
                 <tr><td className="text-paper/50">代表者</td><td>青木　常</td></tr>
                 <tr><td className="text-paper/50">設立</td><td>2027年予定</td></tr>
-                <tr><td className="text-paper/50">事業</td><td>医療専門ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
+                <tr><td className="text-paper/50">事業</td><td>医療系専門ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
                 <tr><td className="text-paper/50">対応</td><td>東京拠点・全国（現場訪問）</td></tr>
                 <tr><td className="text-paper/50">製品</td><td>医療従事者向け勤務表自動作成アプリケーション「<a href="https://hisashi9899.github.io/memeShift-portfolio/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">memeShift →</a>」</td></tr>
               </tbody>

@@ -104,8 +104,8 @@ export default function EngineeringPage() {
           <a href="/" aria-label="Neutron トップ">
             <NeutronLogo size={150} tagline={false} />
           </a>
-          <div className="hidden items-center gap-5 text-sm text-paper/70 md:flex">
-            <a className="text-gold" href="/engineering">医療専門ソフトウェア開発</a>
+          <div className="hidden items-center gap-4 text-sm text-paper/70 md:flex">
+            <a className="text-gold" href="/engineering">医療系専門ソフトウェア開発</a>
             <a className="transition hover:text-gold" href="#work">実績</a>
             <a className="transition hover:text-gold" href="#contact">お問い合わせ</a>
             <a className="transition hover:text-gold" href="/">トップ</a>
