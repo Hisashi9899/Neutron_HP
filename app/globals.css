@@ -98,6 +98,26 @@ section[id] {
   color: #E8EFF8;
 }
 
+/* 折りたたみ式セクション */
+.sec-fold .fold-star {
+  width: 20px;
+  height: 20px;
+  color: #35D0E0;
+  fill: currentColor;
+  filter: drop-shadow(0 0 6px rgba(53,208,224,.8));
+  transition: transform .35s ease, color .3s ease, filter .3s ease;
+}
+.sec-fold[open] .fold-star {
+  transform: rotate(90deg) scale(1.12);
+  color: #EAF9FF;
+  filter: drop-shadow(0 0 10px rgba(143,227,240,.95)) drop-shadow(0 0 22px rgba(53,208,224,.6));
+}
+.sec-fold .fold-body { animation: foldIn .45s ease; }
+@keyframes foldIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ヒーロー・シグネチャ：文字 → 軌道 → 万年筆 */
 .sig-word {
   clip-path: inset(0 100% 0 0);

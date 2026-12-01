@@ -96,6 +96,7 @@ export default function EngineeringEnPage() {
             <a className="transition hover:text-gold" href="#why">Why</a>
             <a className="transition hover:text-gold" href="#work">Work</a>
             <a className="transition hover:text-gold" href="#contact">Contact</a>
+            <a className="transition hover:text-gold" href="/">Home</a>
           </div>
           <div className="flex items-center gap-3">
             <div className="max-[359px]:hidden">

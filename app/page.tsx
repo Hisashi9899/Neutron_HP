@@ -6,7 +6,7 @@ import HeroSignature from "../components/HeroSignature";
 import LangSwitch from "../components/LangSwitch";
 
 const ITEMS = [
-  { label: "医療ソフト開発", en: "Healthcare Software", href: "/engineering", angle: 195 },
+  { label: "医療系専門ソフトウェア開発", en: "Healthcare Software", href: "/engineering", angle: 195 },
   { label: "会社概要", en: "Company", href: "/company", angle: 345 },
   { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
 ];
@@ -81,7 +81,7 @@ export default function GatePage() {
         </nav>
 
         <p className="mt-12 text-center text-[10px] tracking-[0.28em] text-paper/35 md:absolute md:bottom-6 md:mt-0">
-          NEUTRON — 医療・介護の伴走型オーダーメイド開発
+          NEUTRON — 医療系専門の伴走型完全オーダーメイドソフトウェア開発企業
         </p>
       </div>
     </main>

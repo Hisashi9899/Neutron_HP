@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import NeutronLogo from "../../components/NeutronLogo";
 import LangSwitch from "../../components/LangSwitch";
 import Cosmos from "../../components/Cosmos";
+import FoldSection from "../../components/FoldSection";
 import { Reveal, usePhiReveal } from "../../components/Reveal";
 import StructureDiagram from "../../components/StructureDiagram";
 import RequirementDrift from "../../components/RequirementDrift";
@@ -11,22 +13,41 @@ import StageComparison from "../../components/StageComparison";
 const MAIL =
   "mailto:neutron.aoki@gmail.com?subject=%E5%8C%BB%E7%99%82SaaS%E3%81%AE%E9%96%8B%E7%99%BA%E7%9B%B8%E8%AB%87";
 
-const CAPABILITIES = [
+const SEGMENTS = [
   {
-    t: "予約・受付・問い合わせ",
-    d: "電話前提の導線を、Webと自動化で置き換えます。変更・キャンセルも現場の負担なく。",
+    t: "電子カルテ・クリニック向け",
+    en: "EHR / Clinics",
+    items: ["クラウド電子カルテ", "レセプト連携", "テンプレート・音声入力", "過去カルテの検索"],
   },
   {
-    t: "シフト・勤務管理",
-    d: "制約で組めないとき、どこが何名足りないかを説明し、修復ルートを出します。",
+    t: "予約・受付",
+    en: "Booking",
+    items: ["Web予約・変更", "オンライン問診", "自動リマインド", "キャンセル待ち"],
   },
   {
-    t: "記録・連携・集計",
-    d: "入力の負荷を下げ、あとから監査できる形で残します。",
+    t: "遠隔医療",
+    en: "Telehealth",
+    items: ["オンライン診療", "服薬指導", "遠隔モニタリング", "家族への共有"],
   },
   {
-    t: "AIの評価・導入",
-    d: "誤案内・情報漏洩・危険な操作を、リリース前に測る仕組みを用意します。",
+    t: "調剤・薬局",
+    en: "Pharmacy",
+    items: ["薬局DX", "服薬管理", "お薬手帳連携", "在庫・期限管理"],
+  },
+  {
+    t: "介護・看護",
+    en: "Care / Nursing",
+    items: ["記録・申し送り", "勤務管理", "多職種連携", "家族への報告"],
+  },
+  {
+    t: "保険・検査",
+    en: "Claims / Labs",
+    items: ["保険請求", "検査結果の連携", "突合・確認", "未収・返戻の管理"],
+  },
+  {
+    t: "リハビリ・在宅復帰",
+    en: "Rehab / Home",
+    items: ["リハビリ計画書", "実施記録・ADL評価", "カンファレンス連携", "在宅復帰の進捗共有"],
   },
 ];
 
@@ -63,6 +84,19 @@ const FAQ = [
 export default function EngineeringPage() {
   usePhiReveal();
 
+  useEffect(() => {
+    const openHash = () => {
+      if (!location.hash) return;
+      const el = document.querySelector(location.hash);
+      const d = el?.querySelector("details");
+      if (d) d.open = true;
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    openHash();
+    window.addEventListener("hashchange", openHash);
+    return () => window.removeEventListener("hashchange", openHash);
+  }, []);
+
   return (
     <main className="overflow-x-clip bg-deep text-paper">
       <nav className="sticky top-0 z-20 border-b border-gold/15 bg-deep/85 backdrop-blur-md">
@@ -70,10 +104,11 @@ export default function EngineeringPage() {
           <a href="/" aria-label="Neutron トップ">
             <NeutronLogo size={150} tagline={false} />
           </a>
-          <div className="hidden items-center gap-6 text-sm text-paper/70 md:flex">
-            <a className="text-gold" href="/engineering">医療ソフト開発</a>
+          <div className="hidden items-center gap-5 text-sm text-paper/70 md:flex">
+            <a className="text-gold" href="/engineering">医療専門ソフトウェア開発</a>
             <a className="transition hover:text-gold" href="#work">実績</a>
             <a className="transition hover:text-gold" href="#contact">お問い合わせ</a>
+            <a className="transition hover:text-gold" href="/">トップ</a>
           </div>
           <div className="flex items-center gap-3">
             <div className="max-[359px]:hidden">
@@ -132,15 +167,16 @@ export default function EngineeringPage() {
         </div>
       </section>
 
-      <section id="approach" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">APPROACH</span>
-            <h2 className="mt-2 sec-title">伴走型・完全オーダーメイド</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
-              パッケージを現場に合わせるのではなく、現場そのものを見て、その現場のためだけに作ります。
-            </p>
-          </Reveal>
+      <FoldSection
+        id="approach"
+        label="APPROACH"
+        title="伴走型・完全オーダーメイド"
+        intro={
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
+            パッケージを現場に合わせるのではなく、現場そのものを見て、その現場のためだけに作ります。
+          </p>
+        }
+      >
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
@@ -165,21 +201,24 @@ export default function EngineeringPage() {
               </p>
             </div>
           </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section id="why" className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">WHY NEUTRON</span>
-            <h2 className="mt-2 sec-title">
-              外注先を一社増やすのではなく、<br className="hidden md:block" />責任者を一人にする。
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
-              医療DXの失敗は、技術よりも「現場とのズレ」と「分業の隙間」で起きます。
-              看護10年の現場感覚と、一人責任で、その2つを減らします。
-            </p>
-          </Reveal>
+      <FoldSection
+        id="why"
+        label="WHY NEUTRON"
+        className="bg-ink/40"
+        title={
+          <>
+            外注先を一社増やすのではなく、<br className="hidden md:block" />責任者を一人にする。
+          </>
+        }
+        intro={
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
+            医療DXの失敗は、技術よりも「現場とのズレ」と「分業の隙間」で起きます。
+            看護10年の現場感覚と、一人責任で、その2つを減らします。
+          </p>
+        }
+      >
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
@@ -233,24 +272,28 @@ export default function EngineeringPage() {
               段階分割や協力会社との連携をご提案します。
             </p>
           </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section id="structure" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">STRUCTURE</span>
-            <h2 className="mt-2 sec-title">
-              外注費が膨らむ理由は、<br className="hidden md:block" />技術ではなく「層」にあります。
-            </h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
+      <FoldSection
+        id="structure"
+        label="STRUCTURE"
+        title={
+          <>
+            外注費が膨らむ理由は、<br className="hidden md:block" />技術ではなく「層」にあります。
+          </>
+        }
+        intro={
+          <>
+            <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
               元請け → 下請け → 再下請け。層ごとに管理費と利益が乗り、要件は言い換えられ、
               変更は承認の往復になります。
             </p>
             <p className="mt-5 text-base font-extrabold text-gold md:text-lg">
               同じ予算でも、実装に届くのは約半分。変更は層を往復して数週間。
             </p>
-          </Reveal>
+          </>
+        }
+      >
 
           <Reveal className="mt-8">
             <StructureDiagram />
@@ -285,32 +328,33 @@ export default function EngineeringPage() {
               持ち込むと、管理の負担が成果物より大きくなることです。
             </p>
           </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">WHAT WE BUILD</span>
-            <h2 className="mt-2 sec-title">できること</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {CAPABILITIES.map((c) => (
-              <div key={c.t} className="rounded-2xl border border-gold/20 bg-card/50 p-7">
-                <p className="font-bold">{c.t}</p>
-                <p className="mt-3 text-sm leading-relaxed text-paper/65">{c.d}</p>
+      <FoldSection
+        id="what"
+        label="WHAT WE BUILD — EXAMPLES"
+        title="できること（例）"
+        className="bg-ink/40"
+        intro={
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
+            以下は一例です。抽象的な悩みからでも、業務フローを見て、最適な部分に最適な形でDXを行います。
+          </p>
+        }
+      >
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {SEGMENTS.map((s) => (
+              <div key={s.t} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
+                <p className="font-bold">{s.t}</p>
+                <p className="mt-1 text-[10px] tracking-phi text-gold/70">{s.en}</p>
+                <ul className="mt-3 space-y-1.5 text-[12px] leading-relaxed text-paper/60">
+                  {s.items.map((i) => <li key={i}>・{i}</li>)}
+                </ul>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section id="work" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">WORK</span>
-            <h2 className="mt-2 sec-title">医療・規制領域の実績</h2>
-          </Reveal>
+      <FoldSection id="work" label="WORK" title="医療・規制領域の実績">
           <Reveal className="mt-8">
             <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7 md:p-9">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -387,18 +431,18 @@ export default function EngineeringPage() {
               <span className="shrink-0 text-sm font-bold text-gold">リポジトリを見る →</span>
             </a>
           </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section id="packages" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">PACKAGES</span>
-            <h2 className="mt-2 sec-title">テスト版から、本番へ。</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-paper/60">
-              まず2週間のテスト版で、現場に触ってもらう。導入するかどうかは、それから決めてください。
-            </p>
-          </Reveal>
+      <FoldSection
+        id="packages"
+        label="PACKAGES"
+        title="テスト版から、本番へ。"
+        intro={
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/60">
+            まず2週間のテスト版で、現場に触ってもらう。導入するかどうかは、それから決めてください。
+          </p>
+        }
+      >
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               {
@@ -437,15 +481,9 @@ export default function EngineeringPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section className="border-b border-gold/15 bg-ink/40">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">PROCESS</span>
-            <h2 className="mt-2 sec-title">進め方</h2>
-          </Reveal>
+      <FoldSection label="PROCESS" title="進め方" className="bg-ink/40">
           <div className="mt-8 grid gap-4 md:grid-cols-4">
             {PROCESS.map((p) => (
               <div key={p.no} className="rounded-2xl border border-gold/20 bg-card/50 p-6">
@@ -460,19 +498,19 @@ export default function EngineeringPage() {
               テスト版を見てから、本番に進むかどうかを決められます。テスト版だけでも依頼できます。
             </p>
           </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section id="area" className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">AREA &amp; TRAVEL</span>
-            <h2 className="mt-2 sec-title">全国の現場に伺います</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-paper/70">
-              東京を拠点に、首都圏は優先して訪問します。ご依頼は全国から。
-              場所に関係なく、アナログな業務で疲弊している現場を支えたいからです。
-            </p>
-          </Reveal>
+      <FoldSection
+        id="area"
+        label="AREA & TRAVEL"
+        title="全国の現場に伺います"
+        intro={
+          <p className="max-w-2xl text-sm leading-relaxed text-paper/70">
+            東京を拠点に、首都圏は優先して訪問します。ご依頼は全国から。
+            場所に関係なく、アナログな業務で疲弊している現場を支えたいからです。
+          </p>
+        }
+      >
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               { t: "拠点", d: "東京（JST）" },
@@ -490,23 +528,16 @@ export default function EngineeringPage() {
               出張費を分けるのは、案件ごとに公平にするためです。実費としてお見積りします。
             </p>
           </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
-      <section className="border-b border-gold/15">
-        <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
-          <Reveal>
-            <span className="sec-label">DATA &amp; COMPLIANCE</span>
-            <h2 className="mt-2 sec-title">データの扱い</h2>
-            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-paper/70">
+      <FoldSection label="DATA &amp; COMPLIANCE" title="データの扱い">
+        <ul className="space-y-3 text-sm leading-relaxed text-paper/70">
               <li>・初期フェーズでは実患者データを扱わず、テスト用のデータ（合成データ）で検証します。</li>
               <li>・本番接続は先方の管理下で行い、最小権限と監査ログを前提にします。</li>
               <li>・NDAの締結、アクセス範囲の文書化、作業環境の分離を行います。</li>
               <li>・公開している実績には、実在の人物・施設・患者データを含みません。</li>
             </ul>
-          </Reveal>
-        </div>
-      </section>
+      </FoldSection>
 
       <section className="border-b border-gold/15 bg-ink/40">
         <div className="mx-auto max-w-phi px-5 py-20 md:py-28">

@@ -26,10 +26,11 @@ export default function ContactPage() {
           <a href="/" aria-label="Neutron トップ">
             <NeutronLogo size={150} tagline={false} />
           </a>
-          <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
-            <a className="transition hover:text-gold" href="/engineering">医療ソフト開発</a>
+          <div className="hidden items-center gap-5 text-sm text-paper/70 md:flex">
+            <a className="transition hover:text-gold" href="/engineering">医療専門ソフトウェア開発</a>
             <a className="transition hover:text-gold" href="/company">会社概要</a>
             <a className="text-gold" href="/contact">お問い合わせ</a>
+            <a className="transition hover:text-gold" href="/">トップ</a>
           </div>
           <div className="flex items-center gap-3">
             <div className="max-[359px]:hidden">
@@ -48,8 +49,7 @@ export default function ContactPage() {
           <span className="sec-label">CONTACT</span>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">お問い合わせ</h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-paper/70 md:text-base">
-            開発のご相談はこちらから。まずは現場の課題と制約をお聞かせください。
-            初回はメールで完結します。通話が難しい場合もご相談ください。
+            開発のご相談はこちらから。作成して欲しいものが具体的に決まっていなくても一切問題ありません。現場で悩んでいることや解決したいことをありのままお伝えください。あなたの悩みに伴走して一緒に解決方法を導き出します。まずは、メールでご相談下さい。
           </p>
         </div>
       </header>

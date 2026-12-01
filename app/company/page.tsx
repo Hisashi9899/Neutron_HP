@@ -27,10 +27,11 @@ export default function CompanyPage() {
           <a href="/" aria-label="Neutron トップ">
             <NeutronLogo size={150} tagline={false} />
           </a>
-          <div className="hidden items-center gap-7 text-sm text-paper/70 md:flex">
-            <a className="transition hover:text-gold" href="/engineering">医療ソフト開発</a>
+          <div className="hidden items-center gap-5 text-sm text-paper/70 md:flex">
+            <a className="transition hover:text-gold" href="/engineering">医療専門ソフトウェア開発</a>
             <a className="text-gold" href="/company">会社概要</a>
             <a className="transition hover:text-gold" href="/contact">お問い合わせ</a>
+            <a className="transition hover:text-gold" href="/">トップ</a>
           </div>
           <div className="flex items-center gap-3">
             <div className="max-[359px]:hidden">
@@ -49,8 +50,7 @@ export default function CompanyPage() {
           <span className="sec-label">COMPANY</span>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">会社概要</h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-paper/70 md:text-base">
-            Neutronは、看護師10年の現場経験と、設計から運用までを一人で担うフルスペクトラムの技術で、
-            医療・介護の現場に寄り添う会社です。
+            Neutronは、看護師10年の現場経験×ソフトウェア開発を設計から運用まで1人で完遂することができるフルスペクトラムソフトウェアエンジニアの技術力の掛け合わせによって、医療現場をITの力で再発明し、医療に関わる全ての人の人生を豊かなものにするために存在している会社です。
           </p>
         </div>
       </header>
@@ -90,10 +90,10 @@ export default function CompanyPage() {
                 <tr><td className="w-28 text-paper/50">会社名</td><td className="font-bold">Neutron</td></tr>
                 <tr><td className="text-paper/50">所在地</td><td>設立後記載</td></tr>
                 <tr><td className="text-paper/50">代表者</td><td>青木　常</td></tr>
-                <tr><td className="text-paper/50">設立</td><td>2026年予定</td></tr>
-                <tr><td className="text-paper/50">事業</td><td>ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
+                <tr><td className="text-paper/50">設立</td><td>2027年予定</td></tr>
+                <tr><td className="text-paper/50">事業</td><td>医療専門ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
                 <tr><td className="text-paper/50">対応</td><td>東京拠点・全国（現場訪問）</td></tr>
-                <tr><td className="text-paper/50">製品</td><td>自動売買エンジン「<a href="/crypto-engine" className="font-bold text-gold underline underline-offset-4">cryptoEngine →</a>」（提供停止中）</td></tr>
+                <tr><td className="text-paper/50">製品</td><td>医療従事者向け勤務表自動作成アプリケーション「<a href="https://hisashi9899.github.io/memeShift-portfolio/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">memeShift →</a>」</td></tr>
               </tbody>
             </table>
 
