@@ -114,7 +114,7 @@ export default function ContactPage() {
           <span>© {new Date().getFullYear()} Neutron</span>
           <div className="flex gap-5">
             <a className="hover:text-gold" href="/">トップ</a>
-            <a className="hover:text-gold" href="/engineering">医療ソフト開発</a>
+            <a className="hover:text-gold" href="/engineering">医療系専門ソフトウェア開発</a>
             <a className="hover:text-gold" href="/company">会社概要</a>
           </div>
         </div>

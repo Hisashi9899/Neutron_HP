@@ -114,7 +114,7 @@ export default function CompanyPage() {
             開発のご相談は、お問い合わせから。まずは現場の課題と制約をお聞かせください。
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="/engineering" className="btn-ghost rounded-md px-6 py-3 text-sm">医療ソフト開発を見る</a>
+            <a href="/engineering" className="btn-ghost rounded-md px-6 py-3 text-sm">医療系専門ソフトウェア開発を見る</a>
             <a href={MAIL} className="btn-gold cta-shine rounded-md px-6 py-3 text-sm font-bold">相談する</a>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function CompanyPage() {
           <span>© {new Date().getFullYear()} Neutron</span>
           <div className="flex gap-5">
             <a className="hover:text-gold" href="/">トップ</a>
-            <a className="hover:text-gold" href="/engineering">医療ソフト開発</a>
+            <a className="hover:text-gold" href="/engineering">医療系専門ソフトウェア開発</a>
             <a className="hover:text-gold" href="/contact">お問い合わせ</a>
           </div>
         </div>
