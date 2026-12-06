@@ -354,7 +354,36 @@ export default function EngineeringPage() {
           </div>
       </FoldSection>
 
-      <FoldSection id="work" label="WORK" title="医療・規制領域の実績">
+      <FoldSection
+        id="work"
+        label="WORK"
+        title="医療領域のソフトウェア開発実績"
+        intro={
+          <div>
+            <p className="max-w-2xl text-sm leading-relaxed text-paper/60">
+              医療領域に特化して開発した2つのプロダクトです。どちらも、この説明のまま公開デモで実際に触れられます（合成データ）。
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a
+                href="https://hisashi9899.github.io/memeShift-portfolio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold rounded-md px-6 py-2.5 text-sm font-bold"
+              >
+                memeShift を触る →
+              </a>
+              <a
+                href="https://ehr-portfolio-neutron7.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost rounded-md px-6 py-2.5 text-sm font-bold"
+              >
+                電子カルテ・エンジンを触る →
+              </a>
+            </div>
+          </div>
+        }
+      >
           <Reveal className="mt-8">
             <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7 md:p-9">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -368,7 +397,7 @@ export default function EngineeringPage() {
                   rel="noopener noreferrer"
                   className="btn-ghost rounded-md px-6 py-2.5 text-sm"
                 >
-                  デモを見る →
+                  デモを触る →
                 </a>
               </div>
               <p className="mt-4 max-w-3xl text-sm leading-relaxed text-paper/70">
@@ -414,22 +443,72 @@ export default function EngineeringPage() {
           </Reveal>
 
           <Reveal className="mt-4">
-            <a
-              href="https://github.com/Hisashi9899/ai-eval-harness"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="float-card flex flex-col justify-between gap-3 rounded-2xl border border-gold/25 bg-card/60 p-6 md:flex-row md:items-center"
-            >
-              <div>
-                <span className="text-[11px] tracking-phi text-gold">AI評価 / 監査可能性</span>
-                <h3 className="mt-1 text-lg font-extrabold">ai-eval-harness</h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-paper/65">
-                  医療向けAIの誤案内・情報漏洩・危険な操作を、リリース前に測る評価ツール。
-                  版管理したテストケース、明示的な検査、基準を割ったら止まる自動チェック。
-                </p>
+            <div className="rounded-2xl border border-gold/30 bg-gradient-to-b from-deep2 to-ink p-7 md:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="text-[11px] tracking-phi text-gold">医療 / 電子カルテ（EHR）</span>
+                  <h3 className="mt-2 text-2xl font-extrabold">情報収集・看護記録 自動生成エンジン</h3>
+                </div>
+                <a
+                  href="https://ehr-portfolio-neutron7.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost rounded-md px-6 py-2.5 text-sm"
+                >
+                  デモを触る →
+                </a>
               </div>
-              <span className="shrink-0 text-sm font-bold text-gold">リポジトリを見る →</span>
-            </a>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-paper/70">
+                回復期リハビリテーション病棟の、朝の情報収集と看護記録を自動化するオリジナルエンジン。
+                オーダー・申し送り・リハパス・カルテを根拠つきで要約し、看護記録（SOAP）の下書きまで生成します。
+              </p>
+
+              <div className="mt-6 grid gap-3 md:grid-cols-2">
+                <div className="rounded-xl border border-gold/15 bg-ink/40 p-5">
+                  <p className="text-[10px] tracking-phi text-paper/40">BEFORE</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/60">
+                    朝の前残業で1〜2時間。4つの媒体を手で突き合わせ、記録も手書き。
+                    確認漏れと属人化が課題でした。
+                  </p>
+                </div>
+                <div className="rounded-xl border border-gold/30 bg-gold/[0.04] p-5">
+                  <p className="text-[10px] tracking-phi text-gold">AFTER</p>
+                  <p className="mt-2 text-sm leading-relaxed text-paper/80">
+                    1画面で根拠つきの要約・今日の予定・SOAP下書き。決定論ルールで判断し、人が確認して署名。
+                    すべて監査ログに残ります。
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 grid gap-3 md:grid-cols-4">
+                {[
+                  { n: "01", t: "現場の課題", d: "朝の情報収集と記録の負担" },
+                  { n: "02", t: "参照実装", d: "ルール＋要約＋署名＋監査" },
+                  { n: "03", t: "公開デモ", d: "合成データで実際に操作" },
+                  { n: "04", t: "伴走開発", d: "施設の形に合わせて作る" },
+                ].map((s) => (
+                  <div key={s.n} className="rounded-xl border border-gold/20 bg-white/[0.02] p-4">
+                    <span className="text-[10px] tracking-phi text-gold">{s.n}</span>
+                    <p className="mt-1 text-sm font-bold">{s.t}</p>
+                    <p className="mt-1 text-[12px] leading-relaxed text-paper/55">{s.d}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://ehr-portfolio-neutron7.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold rounded-md px-6 py-2.5 text-sm font-bold"
+                >
+                  デモで実際に触る →
+                </a>
+                <span className="text-[11px] text-paper/45">
+                  公開デモは合成データです。実在の患者・施設のデータは含みません。
+                </span>
+              </div>
+            </div>
           </Reveal>
       </FoldSection>
 

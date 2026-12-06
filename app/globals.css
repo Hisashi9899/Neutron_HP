@@ -99,19 +99,84 @@ section[id] {
 }
 
 /* 折りたたみ式セクション */
+.sec-fold summary {
+  border-radius: 12px;
+  transition: background-color .2s ease;
+}
+.sec-fold summary:hover {
+  background: rgba(53,208,224,.035);
+}
+
+/* 星バッジ（タイトル先頭・開閉の目印） */
+.sec-fold .fold-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 12px;
+  border: 1px solid rgba(53,208,224,.35);
+  background: radial-gradient(circle at 30% 30%, rgba(53,208,224,.2), rgba(53,208,224,.04));
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.sec-fold summary:hover .fold-badge {
+  transform: translateY(-1px) scale(1.07);
+  border-color: rgba(53,208,224,.7);
+  box-shadow: 0 0 0 4px rgba(53,208,224,.10), 0 0 18px rgba(53,208,224,.35);
+}
 .sec-fold .fold-star {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   color: #35D0E0;
   fill: currentColor;
-  filter: drop-shadow(0 0 6px rgba(53,208,224,.8));
+  animation: starPulse 2.4s ease-in-out infinite;
   transition: transform .35s ease, color .3s ease, filter .3s ease;
 }
 .sec-fold[open] .fold-star {
   transform: rotate(45deg) scale(1.12);
   color: #EAF9FF;
-  filter: drop-shadow(0 0 10px rgba(143,227,240,.95)) drop-shadow(0 0 22px rgba(53,208,224,.6));
+  animation: none;
+  filter: drop-shadow(0 0 10px rgba(143,227,240,.95));
 }
+@keyframes starPulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(53,208,224,.6)); }
+  50% { filter: drop-shadow(0 0 11px rgba(53,208,224,.95)); }
+}
+
+/* 「押して開く」ピル（チェブロン＋ラベル） */
+.sec-fold .fold-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(53,208,224,.3);
+  background: rgba(53,208,224,.05);
+  color: #8FE3F0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.sec-fold summary:hover .fold-toggle-pill {
+  background: rgba(53,208,224,.14);
+  border-color: rgba(53,208,224,.6);
+  color: #EAF9FF;
+}
+.sec-fold .fold-chevron {
+  width: 12px;
+  height: 12px;
+  transition: transform .3s ease;
+}
+.sec-fold[open] .fold-chevron {
+  transform: rotate(180deg);
+}
+.sec-fold .fold-hint-open { display: none; }
+.sec-fold[open] .fold-hint-closed { display: none; }
+.sec-fold[open] .fold-hint-open { display: inline; }
+
 .sec-fold .fold-body { animation: foldIn .45s ease; }
 @keyframes foldIn {
   from { opacity: 0; transform: translateY(6px); }
