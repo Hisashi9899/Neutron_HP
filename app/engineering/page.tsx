@@ -376,7 +376,7 @@ export default function EngineeringPage() {
                 href="https://ehr-portfolio-neutron7.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost rounded-md px-6 py-2.5 text-sm font-bold"
+                className="btn-gold rounded-md px-6 py-2.5 text-sm font-bold"
               >
                 電子カルテ・エンジンを触る →
               </a>
@@ -495,19 +495,9 @@ export default function EngineeringPage() {
                 ))}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a
-                  href="https://ehr-portfolio-neutron7.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-gold rounded-md px-6 py-2.5 text-sm font-bold"
-                >
-                  デモで実際に触る →
-                </a>
-                <span className="text-[11px] text-paper/45">
-                  公開デモは合成データです。実在の患者・施設のデータは含みません。
-                </span>
-              </div>
+              <p className="mt-5 text-[11px] text-paper/45">
+                公開デモは合成データです。実在の患者・施設のデータは含みません。
+              </p>
             </div>
           </Reveal>
       </FoldSection>
