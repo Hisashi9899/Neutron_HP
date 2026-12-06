@@ -20,22 +20,13 @@ const WORK = [
     label: "Open the demo",
   },
   {
-    name: "CryptoEngine",
-    tag: "Financial systems / 24-7 operation",
+    name: "EHR engine — morning brief & nursing record",
+    tag: "Healthcare / electronic health record",
     desc:
-      "Event-driven trading and execution platform. Single-writer state with atomic snapshots, cost and risk gates, an append-only audit log, replay and acceptance gates, and a Next.js dashboard. Go, Python, PostgreSQL.",
-    stack: ["Go", "Python", "PostgreSQL", "Docker", "CI/CD"],
-    href: "https://hisashi9899.github.io/cryptoEngine-portfolio/",
+      "An original engine that automates the morning information gathering and nursing records of a recovery-rehabilitation ward. It pulls orders, handover notes, the rehab pass and chart events into one view, summarizes them with citations, and drafts SOAP notes. Deterministic rules do the reasoning, a human signs off, and every signature is audit-logged. Next.js + TypeScript + Prisma/PostgreSQL, with a Python reference engine.",
+    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Python"],
+    href: "https://ehr-portfolio-neutron7.vercel.app/",
     label: "Open the demo",
-  },
-  {
-    name: "ai-eval-harness",
-    tag: "AI evaluation / auditability",
-    desc:
-      "An evaluation harness for LLM behaviour. Versioned cases, explicit checks, known failures kept visible as named waivers, and a CI gate that fails closed. Includes an OWASP LLM Top 10 mapping.",
-    stack: ["Python", "CI", "OWASP LLM", "Testing"],
-    href: "https://github.com/Hisashi9899/ai-eval-harness",
-    label: "View the repository",
   },
 ];
 
@@ -214,12 +205,12 @@ export default function EngineeringEnPage() {
         <div className="mx-auto max-w-phi px-5 py-20 md:py-28">
           <Reveal>
             <span className="sec-label">WORK</span>
-            <h2 className="mt-2 sec-title">Selected work</h2>
+            <h2 className="mt-2 sec-title">Healthcare software work</h2>
             <p className="mt-3 max-w-2xl text-sm text-paper/60">
               Every project has a public demo and source. Synthetic data only: no real people, facilities or accounts.
             </p>
           </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
             {WORK.map((w, i) => (
               <Reveal key={w.name} kind="fade" delay={i * 0.18}>
                 <a
