@@ -365,7 +365,7 @@ export default function EngineeringPage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <a
-                href="https://hisashi9899.github.io/memeShift-portfolio/"
+                href="https://hisashi9899.github.io/memeShift-portfolio/login/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-gold rounded-md px-6 py-2.5 text-sm font-bold"
@@ -392,7 +392,7 @@ export default function EngineeringPage() {
                   <h3 className="mt-2 text-2xl font-extrabold">memeShift</h3>
                 </div>
                 <a
-                  href="https://hisashi9899.github.io/memeShift-portfolio/"
+                  href="https://hisashi9899.github.io/memeShift-portfolio/login/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-ghost rounded-md px-6 py-2.5 text-sm"

@@ -93,7 +93,7 @@ export default function CompanyPage() {
                 <tr><td className="text-paper/50">設立</td><td>2027年予定</td></tr>
                 <tr><td className="text-paper/50">事業</td><td>医療系専門ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
                 <tr><td className="text-paper/50">対応</td><td>東京拠点・全国（現場訪問）</td></tr>
-                <tr><td className="text-paper/50">製品</td><td>医療従事者向け勤務表自動作成アプリケーション「<a href="https://hisashi9899.github.io/memeShift-portfolio/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">memeShift →</a>」</td></tr>
+                <tr><td className="text-paper/50">製品</td><td>医療従事者向け勤務表自動作成アプリケーション「<a href="https://hisashi9899.github.io/memeShift-portfolio/login/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">memeShift →</a>」</td></tr>
               </tbody>
             </table>
 

@@ -16,7 +16,7 @@ const WORK = [
     desc:
       "Shift scheduling for clinics. When a roster cannot be completed, it explains which constraint is short, by how much, and what would change it. Next.js 14, Laravel, a standalone PHP scheduling engine, MySQL, Docker, CI. A working core in two weeks.",
     stack: ["Next.js", "Laravel", "PHP engine", "MySQL", "Docker", "CI"],
-    href: "https://hisashi9899.github.io/memeShift-portfolio/",
+    href: "https://hisashi9899.github.io/memeShift-portfolio/login/",
     label: "Open the demo",
   },
   {
