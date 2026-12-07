@@ -323,11 +323,10 @@ section[id] {
 }
 .gate-link:hover .gate-label { color: #35D0E0; }
 .gate-label-lines {
-  white-space: normal;
   text-align: center;
   line-height: 1.35;
 }
-.gate-label-line { display: block; }
+.gate-label-line { display: block; white-space: nowrap; }
 .gate-en {
   font-size: 9px;
   letter-spacing: .24em;
