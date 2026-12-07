@@ -19,7 +19,7 @@ const ITEMS: MenuItem[] = [
   { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
 ];
 
-const RADIUS = "300px";
+const RADIUS = "clamp(210px, 31vh, 300px)";
 
 export default function GatePage() {
   const [open, setOpen] = useState(false);
