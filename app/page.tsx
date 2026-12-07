@@ -5,8 +5,16 @@ import Cosmos from "../components/Cosmos";
 import HeroSignature from "../components/HeroSignature";
 import LangSwitch from "../components/LangSwitch";
 
-const ITEMS = [
-  { label: "医療系専門ソフトウェア開発", en: "Healthcare Software", href: "/engineering", angle: 195 },
+type MenuItem = { label: string; en: string; href: string; angle: number; lines?: string[] };
+
+const ITEMS: MenuItem[] = [
+  {
+    label: "医療系専門伴走型オーダーメイドソフトウェア開発",
+    en: "Healthcare Software",
+    href: "/engineering",
+    angle: 195,
+    lines: ["医療系専門", "伴走型オーダーメイド", "ソフトウェア開発"],
+  },
   { label: "会社概要", en: "Company", href: "/company", angle: 345 },
   { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
 ];
@@ -55,7 +63,13 @@ export default function GatePage() {
                 <svg className="gate-star" viewBox="0 0 24 24" aria-hidden="true" style={{ animationDelay: `${i * 0.7}s` }}>
                   <path d="M12 0C13.2 6.8 17.2 10.8 24 12C17.2 13.2 13.2 17.2 12 24C10.8 17.2 6.8 13.2 0 12C6.8 10.8 10.8 6.8 12 0Z" />
                 </svg>
-                <span className="gate-label">{it.label}</span>
+                <span className={`gate-label${it.lines ? " gate-label-lines" : ""}`}>
+                  {it.lines
+                    ? it.lines.map((l, li) => (
+                        <span key={li} className="gate-label-line">{l}</span>
+                      ))
+                    : it.label}
+                </span>
                 <span className="gate-en">{it.en}</span>
               </a>
             </div>
@@ -74,7 +88,13 @@ export default function GatePage() {
               <svg className="gate-star" viewBox="0 0 24 24" aria-hidden="true" style={{ animationDelay: `${i * 0.7}s` }}>
                 <path d="M12 0C13.2 6.8 17.2 10.8 24 12C17.2 13.2 13.2 17.2 12 24C10.8 17.2 6.8 13.2 0 12C6.8 10.8 10.8 6.8 12 0Z" />
               </svg>
-              <span className="gate-label">{it.label}</span>
+              <span className={`gate-label${it.lines ? " gate-label-lines" : ""}`}>
+                  {it.lines
+                    ? it.lines.map((l, li) => (
+                        <span key={li} className="gate-label-line">{l}</span>
+                      ))
+                    : it.label}
+                </span>
               <span className="gate-en ml-auto">{it.en}</span>
             </a>
           ))}
