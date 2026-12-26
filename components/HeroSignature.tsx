@@ -68,7 +68,7 @@ export default function HeroSignature() {
       <div className="mt-5 flex w-full justify-center">
         <div className="relative max-w-[92vw]">
           <p
-            className={`sig-ink font-script text-center text-[22px] leading-relaxed text-[#E8C48F] md:text-[26px] md:whitespace-nowrap ${step >= 3 ? "on" : ""}`}
+            className={`sig-ink font-script hero-script text-center text-[22px] leading-relaxed text-[#E8C48F] md:text-[26px] md:whitespace-nowrap ${step >= 3 ? "on" : ""}`}
           >
             Our work probably begins with thinking of someone important.
           </p>

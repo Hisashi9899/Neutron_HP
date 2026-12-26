@@ -654,6 +654,7 @@ export default function EngineeringPage() {
           <span>© {new Date().getFullYear()} Neutron</span>
           <div className="flex gap-5">
             <a className="hover:text-gold" href="/engineering">医療系専門ソフトウェア開発</a>
+            <a className="hover:text-gold" href="/products">一般ユーザー向けソフトウェア開発</a>
             <a className="hover:text-gold" href="/engineering/en">English</a>
             <a className="hover:text-gold" href="/">トップ</a>
           </div>
