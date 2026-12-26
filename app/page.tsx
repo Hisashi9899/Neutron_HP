@@ -12,21 +12,21 @@ const ITEMS: MenuItem[] = [
     label: "医療系専門伴走型オーダーメイドソフトウェア開発",
     en: "Healthcare Software",
     href: "/engineering",
-    angle: 195,
+    angle: 225,
     lines: ["医療系専門", "伴走型オーダーメイド", "ソフトウェア開発"],
   },
   {
     label: "一般ユーザー向けのソフトウェア開発事業",
     en: "Consumer Software",
     href: "/products",
-    angle: 58,
+    angle: 315,
     lines: ["一般ユーザー向け", "ソフトウェア開発事業"],
   },
-  { label: "会社概要", en: "Company", href: "/company", angle: 345 },
-  { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
+  { label: "会社概要", en: "Company", href: "/company", angle: 135 },
+  { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 45 },
 ];
 
-const RADIUS = "clamp(210px, 31vh, 300px)";
+const RADIUS = "clamp(210px, 36vh, 320px)";
 
 export default function GatePage() {
   const [open, setOpen] = useState(false);

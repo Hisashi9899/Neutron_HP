@@ -217,6 +217,26 @@ section[id] {
   100% { left: 100%; opacity: 0; }
 }
 
+/* Great Vibes（筆記体）のローカルフォールバック。next/font の変数が効かない場合でも筆記体を維持する */
+@font-face {
+  font-family: "Great Vibes Local";
+  src: url("/fonts/great-vibes-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 筆記体を使う署名・キャッチコピー */
+.font-script,
+.hero-script {
+  font-family: var(--font-script, "Great Vibes Local"), "Great Vibes Local", "Snell Roundhand", "Segoe Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+.hero-script {
+  letter-spacing: 0;
+}
+
 /* 筆記体の下に置く日本語。温かい明朝で、静かに立ち上がる */
 .sig-jp {
   opacity: 0;
