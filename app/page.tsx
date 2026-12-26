@@ -15,6 +15,13 @@ const ITEMS: MenuItem[] = [
     angle: 195,
     lines: ["医療系専門", "伴走型オーダーメイド", "ソフトウェア開発"],
   },
+  {
+    label: "一般ユーザー向けのソフトウェア開発事業",
+    en: "Consumer Software",
+    href: "/products",
+    angle: 58,
+    lines: ["一般ユーザー向け", "ソフトウェア開発事業"],
+  },
   { label: "会社概要", en: "Company", href: "/company", angle: 345 },
   { label: "お問い合わせ", en: "Contact", href: "/contact", angle: 90 },
 ];
@@ -36,7 +43,7 @@ export default function GatePage() {
   return (
     <main className="relative min-h-[100svh] overflow-hidden bg-deep text-paper">
       <Cosmos core={false} />
-      <h1 className="sr-only">Neutron — 医療・介護の伴走型オーダーメイド開発</h1>
+      <h1 className="sr-only">Neutron — 医療系専門伴走型オーダーメイドソフトウェア開発・一般ユーザー向けソフトウェア開発</h1>
 
       <div className="absolute right-5 top-4 z-30">
         <LangSwitch current="ja" ja="/" en="/engineering/en" />
@@ -101,7 +108,7 @@ export default function GatePage() {
         </nav>
 
         <p className="mt-12 text-center text-[10px] tracking-[0.28em] text-paper/35 md:absolute md:bottom-6 md:mt-0">
-          NEUTRON — 医療系専門の伴走型完全オーダーメイドソフトウェア開発企業
+          NEUTRON — 医療系専門伴走型オーダーメイドソフトウェア開発 / 一般ユーザー向けソフトウェア開発
         </p>
       </div>
     </main>

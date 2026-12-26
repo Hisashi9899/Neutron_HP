@@ -91,9 +91,23 @@ export default function CompanyPage() {
                 <tr><td className="text-paper/50">所在地</td><td>設立後記載</td></tr>
                 <tr><td className="text-paper/50">代表者</td><td>青木　常</td></tr>
                 <tr><td className="text-paper/50">設立</td><td>2027年予定</td></tr>
-                <tr><td className="text-paper/50">事業</td><td>医療系専門ソフトウェア受託開発（伴走型・完全オーダーメイド）</td></tr>
+                <tr>
+                  <td className="text-paper/50">事業</td>
+                  <td>
+                    医療系専門ソフトウェア受託開発（伴走型・完全オーダーメイド）
+                    <br />
+                    <a href="/products" className="font-bold text-gold underline underline-offset-4">一般ユーザー向けソフトウェア開発事業 →</a>
+                  </td>
+                </tr>
                 <tr><td className="text-paper/50">対応</td><td>東京拠点・全国（現場訪問）</td></tr>
-                <tr><td className="text-paper/50">製品</td><td>医療従事者向け勤務表自動作成アプリケーション「<a href="https://hisashi9899.github.io/memeShift-portfolio/login/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">memeShift →</a>」</td></tr>
+                <tr>
+                  <td className="text-paper/50">製品</td>
+                  <td>
+                    医療従事者向け勤務表自動作成アプリケーション「<a href="https://hisashi9899.github.io/memeShift-portfolio/login/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">memeShift →</a>」
+                    <br />
+                    一般ユーザー向け住まい・エリア意思決定支援アプリ「<a href="https://mugen-app.click/" target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline underline-offset-4">CoCo-syo! →</a>」
+                  </td>
+                </tr>
               </tbody>
             </table>
 
@@ -126,6 +140,7 @@ export default function CompanyPage() {
           <div className="flex gap-5">
             <a className="hover:text-gold" href="/">トップ</a>
             <a className="hover:text-gold" href="/engineering">医療系専門ソフトウェア開発</a>
+            <a className="hover:text-gold" href="/products">一般ユーザー向けソフトウェア開発</a>
             <a className="hover:text-gold" href="/contact">お問い合わせ</a>
           </div>
         </div>
